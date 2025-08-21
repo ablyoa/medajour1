@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الدعم الفني - Medrapide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="main-header">
+        <!-- Navbar content will be generated here by JavaScript -->
+    </header>
+
+    <main>
+        <div class="container">
+            <a href="secretary-dashboard.html" class="back-link">&larr; العودة إلى القائمة الرئيسية</a>
+
+            <div class="control-dashboard">
+                <!-- Header -->
+                <div class="control-header">
+                    <div class="control-title">
+                        <div class="control-icon">🎧</div>
+                        <div>
+                            <h1>لوحة تحكم الدعم الفني</h1>
+                            <p class="control-subtitle">إدارة تذاكر الدعم الفني والمساعدة</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Section -->
+                <div class="control-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">🎧</div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="total-tickets">0</div>
+                            <div class="stat-label">إجمالي التذاكر</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔓</div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="open-tickets">0</div>
+                            <div class="stat-label">تذاكر مفتوحة</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="resolved-tickets">0</div>
+                            <div class="stat-label">تذاكر محلولة</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tickets List -->
+                <div class="control-content">
+                    <h2>تذاكر الدعم الفني</h2>
+                    <div id="support-tickets-list" class="control-list">
+                        <!-- Tickets will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer id="main-footer">
+        <!-- Footer content will be generated here by JavaScript -->
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+    <script src="support-control.js"></script>
+    <script src="smart-navigation.js"></script>
+</body>
+</html>

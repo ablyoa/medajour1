@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار Supabase SDK - MediChat</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+            direction: rtl;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 25px 0;
+            padding: 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+        .btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 8px;
+            font-size: 14px;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        .btn.success {
+            background: #28a745;
+        }
+        .btn.danger {
+            background: #dc3545;
+        }
+        .result {
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+            font-size: 12px;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 اختبار Supabase SDK - MediChat</h1>
+        <p><strong>استخدام Supabase JavaScript SDK الرسمي</strong></p>
+        <p>هذا النهج يستخدم SDK الرسمي الذي يتعامل مع CORS والمصادقة بشكل أفضل</p>
+        
+        <div class="test-section">
+            <h3>1. تحميل وتهيئة SDK</h3>
+            <button class="btn" onclick="testSDKLoad()">تحميل SDK</button>
+            <div id="sdk-result" class="result info">انقر الزر للاختبار...</div>
+        </div>
+        
+        <div class="test-section">
+            <h3>2. اختبار الاتصال</h3>
+            <button class="btn" onclick="testSDKConnection()">اختبار الاتصال</button>
+            <div id="connection-result" class="result info">انقر الزر للاختبار...</div>
+        </div>
+        
+        <div class="test-section">
+            <h3>3. اختبار قراءة البيانات</h3>
+            <button class="btn" onclick="testSDKRead()">قراءة الأطباء</button>
+            <div id="read-result" class="result info">انقر الزر للاختبار...</div>
+        </div>
+        
+        <div class="test-section">
+            <h3>4. اختبار إضافة البيانات</h3>
+            <button class="btn" onclick="testSDKAdd()">إضافة طبيب تجريبي</button>
+            <div id="add-result" class="result info">انقر الزر للاختبار...</div>
+        </div>
+        
+        <div class="test-section">
+            <h3>5. اختبار شامل</h3>
+            <button class="btn success" onclick="runSDKFullTest()">تشغيل اختبار شامل</button>
+            <div id="full-result" class="result info">انقر الزر للاختبار...</div>
+        </div>
+        
+        <div class="test-section">
+            <h3>6. تشخيص عميق</h3>
+            <button class="btn danger" onclick="openDeepDiagnosis()">فتح التشخيص العميق</button>
+            <div id="diagnosis-result" class="result info">سيفتح في نافذة جديدة...</div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="supabase-sdk.js"></script>
+
+    <script>
+        async function testSDKLoad() {
+            const resultDiv = document.getElementById('sdk-result');
+            resultDiv.textContent = '🔄 تحميل وتهيئة SDK...';
+            resultDiv.className = 'result info';
+            
+            try {
+                const checks = {
+                    'supabase-sdk.js محمل': typeof window.supabaseSDK !== 'undefined',
+                    'وظيفة initialize متوفرة': typeof window.supabaseSDK?.initialize === 'function',
+                    'وظيفة addDoctorWithSDK متوفرة': typeof window.addDoctorWithSDK === 'function'
+                };
+                
+                let result = 'فحص تحميل SDK:\n\n';
+                let allGood = true;
+                
+                for (const [check, passed] of Object.entries(checks)) {
+                    const status = passed ? '✅' : '❌';
+                    result += `${status} ${check}\n`;
+                    if (!passed) allGood = false;
+                }
+                
+                if (allGood) {
+                    result += '\n🔄 تهيئة SDK...\n';
+                    const initialized = await window.supabaseSDK.initialize();
+                    
+                    if (initialized) {
+                        result += '✅ تم تهيئة SDK بنجاح';
+                        resultDiv.className = 'result success';
+                    } else {
+                        result += '❌ فشل في تهيئة SDK';
+                        resultDiv.className = 'result error';
+                    }
+                } else {
+                    resultDiv.className = 'result error';
+                }
+                
+                resultDiv.textContent = result;
+                
+            } catch (error) {
+                resultDiv.textContent = `❌ خطأ في تحميل SDK: ${error.message}`;
+                resultDiv.className = 'result error';
+            }
+        }
+
+        async function testSDKConnection() {
+            const resultDiv = document.getElementById('connection-result');
+            resultDiv.textContent = '🔄 اختبار الاتصال مع SDK...';
+            resultDiv.className = 'result info';
+            
+            try {
+                if (!window.supabaseSDK) {
+                    throw new Error('SDK غير محمل');
+                }
+                
+                const connected = await window.supabaseSDK.testConnection();
+                
+                if (connected) {
+                    resultDiv.textContent = '✅ الاتصال ناجح مع SDK!\n\nقاعدة البيانات متاحة ويمكن الوصول إليها باستخدام SDK.';
+                    resultDiv.className = 'result success';
+                    return true;
+                } else {
+                    resultDiv.textContent = '❌ فشل الاتصال مع SDK!\n\nقاعدة البيانات غير متاحة.';
+                    resultDiv.className = 'result error';
+                    return false;
+                }
+            } catch (error) {
+                resultDiv.textContent = `❌ خطأ في اختبار الاتصال: ${error.message}`;
+                resultDiv.className = 'result error';
+                return false;
+            }
+        }
+
+        async function testSDKRead() {
+            const resultDiv = document.getElementById('read-result');
+            resultDiv.textContent = '🔄 اختبار قراءة البيانات مع SDK...';
+            resultDiv.className = 'result info';
+            
+            try {
+                if (!window.supabaseSDK) {
+                    throw new Error('SDK غير محمل');
+                }
+                
+                const doctors = await window.supabaseSDK.getAllDoctors();
+                
+                if (doctors && doctors.length > 0) {
+                    resultDiv.textContent = `✅ قراءة البيانات ناجحة مع SDK!\n\nعدد الأطباء: ${doctors.length}\n\nأول 3 أطباء:\n${JSON.stringify(doctors.slice(0, 3).map(d => ({id: d.id, name: d.name, specialty: d.specialty})), null, 2)}`;
+                    resultDiv.className = 'result success';
+                    return true;
+                } else {
+                    resultDiv.textContent = '⚠️ لم يتم العثور على أطباء في قاعدة البيانات';
+                    resultDiv.className = 'result warning';
+                    return false;
+                }
+            } catch (error) {
+                resultDiv.textContent = `❌ خطأ في قراءة البيانات: ${error.message}`;
+                resultDiv.className = 'result error';
+                return false;
+            }
+        }
+
+        async function testSDKAdd() {
+            const resultDiv = document.getElementById('add-result');
+            resultDiv.textContent = '🔄 اختبار إضافة البيانات مع SDK...';
+            resultDiv.className = 'result info';
+            
+            try {
+                if (!window.addDoctorWithSDK) {
+                    throw new Error('وظيفة إضافة الطبيب مع SDK غير متوفرة');
+                }
+                
+                const testDoctor = {
+                    name: `د. اختبار SDK ${Date.now()}`,
+                    specialty: 'طبيب اختبار SDK',
+                    image: 'https://via.placeholder.com/200',
+                    active: true,
+                    whatsapp: '212600000555',
+                    price: 90,
+                    experience: 7,
+                    bio: 'طبيب تجريبي لاختبار SDK',
+                    education: 'دكتوراه في الطب',
+                    languages: 'العربية',
+                    paymentLink: 'https://www.paypal.com/ncp/payment/MMDRLRBAM8P5C',
+                    showOnHomepage: false
+                };
+                
+                const result = await window.addDoctorWithSDK(testDoctor);
+                
+                if (result.success) {
+                    if (result.source === 'database') {
+                        resultDiv.textContent = `✅ إضافة البيانات ناجحة مع SDK!\n\nتم إضافة الطبيب في قاعدة البيانات:\n${JSON.stringify(result.data, null, 2)}`;
+                        resultDiv.className = 'result success';
+                    } else {
+                        resultDiv.textContent = `⚠️ تم إضافة الطبيب محلياً فقط\n\nالسبب: ${result.message || 'قاعدة البيانات غير متاحة'}`;
+                        resultDiv.className = 'result warning';
+                    }
+                    return result.source === 'database';
+                } else {
+                    resultDiv.textContent = `❌ فشل في إضافة الطبيب: ${result.error}`;
+                    resultDiv.className = 'result error';
+                    return false;
+                }
+            } catch (error) {
+                resultDiv.textContent = `❌ خطأ في إضافة البيانات: ${error.message}`;
+                resultDiv.className = 'result error';
+                return false;
+            }
+        }
+
+        async function runSDKFullTest() {
+            const resultDiv = document.getElementById('full-result');
+            resultDiv.textContent = '🔄 تشغيل اختبار شامل لـ SDK...\n\n';
+            resultDiv.className = 'result info';
+            
+            const tests = [
+                { name: 'تحميل SDK', func: testSDKLoad },
+                { name: 'الاتصال', func: testSDKConnection },
+                { name: 'قراءة البيانات', func: testSDKRead },
+                { name: 'إضافة البيانات', func: testSDKAdd }
+            ];
+            
+            let results = 'نتائج الاختبار الشامل لـ SDK:\n\n';
+            let passedTests = 0;
+            
+            for (const test of tests) {
+                try {
+                    results += `🔄 ${test.name}... `;
+                    const success = await test.func();
+                    if (success) {
+                        results += '✅ نجح\n';
+                        passedTests++;
+                    } else {
+                        results += '❌ فشل\n';
+                    }
+                } catch (error) {
+                    results += `❌ فشل: ${error.message}\n`;
+                }
+                
+                resultDiv.textContent = results + `\n📊 التقدم: ${passedTests}/${tests.length}`;
+                
+                // Add delay between tests
+                await new Promise(resolve => setTimeout(resolve, 1500));
+            }
+            
+            results += `\n📊 النتيجة النهائية: ${passedTests}/${tests.length} اختبارات نجحت\n\n`;
+            
+            if (passedTests === tests.length) {
+                results += '🎉 ممتاز! جميع اختبارات SDK نجحت!\n';
+                results += 'Supabase SDK يعمل بشكل مثالي.\n';
+                results += 'يمكنك الآن إضافة الأطباء في لوحة الإدارة بنجاح.';
+                resultDiv.className = 'result success';
+            } else if (passedTests >= 3) {
+                results += '⚠️ معظم اختبارات SDK نجحت.\n';
+                results += 'النظام يعمل لكن قد تكون هناك مشاكل طفيفة.';
+                resultDiv.className = 'result warning';
+            } else {
+                results += '❌ فشلت معظم اختبارات SDK.\n';
+                results += 'هناك مشاكل تحتاج إصلاح. جرب التشخيص العميق.';
+                resultDiv.className = 'result error';
+            }
+            
+            resultDiv.textContent = results;
+        }
+
+        function openDeepDiagnosis() {
+            const resultDiv = document.getElementById('diagnosis-result');
+            resultDiv.textContent = '🔍 فتح صفحة التشخيص العميق...';
+            resultDiv.className = 'result info';
+            
+            // Open deep diagnosis in new window
+            const newWindow = window.open('deep-diagnosis.html', '_blank', 'width=1200,height=800');
+            
+            if (newWindow) {
+                resultDiv.textContent = '✅ تم فتح صفحة التشخيص العميق في نافذة جديدة.\n\nاستخدم هذه الصفحة لمعرفة السبب الدقيق للمشكلة.';
+                resultDiv.className = 'result success';
+            } else {
+                resultDiv.textContent = '❌ فشل في فتح النافذة الجديدة.\n\nتحقق من إعدادات المتصفح أو افتح deep-diagnosis.html يدوياً.';
+                resultDiv.className = 'result error';
+            }
+        }
+
+        // Auto-run SDK load test on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(testSDKLoad, 1000);
+        });
+    </script>
+</body>
+</html>

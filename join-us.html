@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>العمل معنا - Medrapide</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav id="main-navbar"></nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <a href="index.html" class="back-link">← رجوع</a>
+                <h1 class="page-title">انضم إلى فريق Medrapide</h1>
+                <p class="page-description">نحن نبحث عن أطباء متميزين للانضمام إلى منصتنا وتقديم استشارات طبية عالية الجودة</p>
+            </div>
+
+            <div class="join-us-content">
+                <div class="join-us-intro">
+                    <div class="intro-card">
+                        <div class="intro-icon">👨‍⚕️</div>
+                        <h2>لماذا تنضم إلينا؟</h2>
+                        <ul class="benefits-list">
+                            <li>✅ وصول لآلاف المرضى المحتملين</li>
+                            <li>✅ منصة آمنة وموثوقة</li>
+                            <li>✅ مرونة في أوقات العمل</li>
+                            <li>✅ دعم تقني متكامل</li>
+                            <li>✅ عمولة تنافسية</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="application-form-container">
+                    <div class="form-card">
+                        <h2>طلب الانضمام</h2>
+                        <p class="form-description">املأ النموذج أدناه وسيتم التواصل معك خلال 48 ساعة</p>
+                        
+                        <form id="join-us-form" class="join-us-form">
+                            <div class="form-group">
+                                <label for="doctor-name">الاسم الكامل *</label>
+                                <input type="text" id="doctor-name" name="doctorName" required 
+                                       placeholder="د. أحمد محمد">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="doctor-specialty">التخصص *</label>
+                                <select id="doctor-specialty" name="doctorSpecialty" required>
+                                    <option value="">اختر التخصص</option>
+                                    <option value="طبيب عام">طبيب عام</option>
+                                    <option value="طبيبة عامة">طبيبة عامة</option>
+                                    <option value="أخصائي أمراض القلب">أخصائي أمراض القلب</option>
+                                    <option value="طبيب أطفال">طبيب أطفال</option>
+                                    <option value="طبيبة أطفال">طبيبة أطفال</option>
+                                    <option value="أخصائي أمراض جلدية">أخصائي أمراض جلدية</option>
+                                    <option value="طبيب نساء وتوليد">طبيب نساء وتوليد</option>
+                                    <option value="طبيبة نساء وتوليد">طبيبة نساء وتوليد</option>
+                                    <option value="طبيب عظام">طبيب عظام</option>
+                                    <option value="طبيبة عظام">طبيبة عظام</option>
+                                    <option value="طبيب عيون">طبيب عيون</option>
+                                    <option value="طبيبة عيون">طبيبة عيون</option>
+                                    <option value="طبيب أنف وأذن وحنجرة">طبيب أنف وأذن وحنجرة</option>
+                                    <option value="طبيبة أنف وأذن وحنجرة">طبيبة أنف وأذن وحنجرة</option>
+                                    <option value="طبيب نفسي">طبيب نفسي</option>
+                                    <option value="طبيبة نفسية">طبيبة نفسية</option>
+                                    <option value="طبيب باطنة">طبيب باطنة</option>
+                                    <option value="طبيبة باطنة">طبيبة باطنة</option>
+                                    <option value="طبيب أسنان">طبيب أسنان</option>
+                                    <option value="طبيبة أسنان">طبيبة أسنان</option>
+                                    <option value="أخصائي تغذية">أخصائي تغذية</option>
+                                    <option value="أخصائية تغذية">أخصائية تغذية</option>
+                                    <option value="طبيب طوارئ">طبيب طوارئ</option>
+                                    <option value="طبيبة طوارئ">طبيبة طوارئ</option>
+                                    <option value="أخرى">أخرى</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="doctor-phone">رقم الهاتف (واتساب) *</label>
+                                <input type="tel" id="doctor-phone" name="doctorPhone" required 
+                                       placeholder="+212 6XX XXX XXX">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="doctor-email">البريد الإلكتروني *</label>
+                                <input type="email" id="doctor-email" name="doctorEmail" required 
+                                       placeholder="doctor@example.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="doctor-experience">سنوات الخبرة</label>
+                                <select id="doctor-experience" name="doctorExperience">
+                                    <option value="">اختر سنوات الخبرة</option>
+                                    <option value="1-2">1-2 سنة</option>
+                                    <option value="3-5">3-5 سنوات</option>
+                                    <option value="6-10">6-10 سنوات</option>
+                                    <option value="11-15">11-15 سنة</option>
+                                    <option value="16+">أكثر من 15 سنة</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="doctor-location">المدينة</label>
+                                <input type="text" id="doctor-location" name="doctorLocation" 
+                                       placeholder="مراكش، الدار البيضاء، الرباط...">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="doctor-message">رسالة إضافية (اختيارية)</label>
+                                <textarea id="doctor-message" name="doctorMessage" rows="4" 
+                                          placeholder="أخبرنا عن خبرتك وسبب رغبتك في الانضمام إلينا..."></textarea>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn submit-btn">
+                                    <i class="fas fa-paper-plane"></i>
+                                    إرسال الطلب
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="requirements-section">
+                    <div class="requirements-card">
+                        <h3>متطلبات الانضمام</h3>
+                        <ul class="requirements-list">
+                            <li>📋 شهادة طبية معتمدة</li>
+                            <li>🏥 خبرة لا تقل عن سنة واحدة</li>
+                            <li>📱 إتقان استخدام التكنولوجيا</li>
+                            <li>🗣️ مهارات تواصل ممتازة</li>
+                            <li>⏰ التزام بأوقات الاستشارات</li>
+                            <li>🔒 الحفاظ على سرية المرضى</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer id="main-footer"></footer>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>تم إرسال الطلب بنجاح!</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="success-icon">✅</div>
+                <p>شكراً لك على اهتمامك بالانضمام إلى فريق Medrapide</p>
+                <p>سيتم مراجعة طلبك والتواصل معك خلال 48 ساعة</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeSuccessModal()">حسناً</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+    <script src="join-us.js"></script>
+</body>
+</html>

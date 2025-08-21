@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار النظام المبسط - MediChat</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+            direction: rtl;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 25px 0;
+            padding: 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+        .btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 8px;
+            font-size: 14px;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        .btn.success {
+            background: #28a745;
+        }
+        .result {
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 اختبار النظام المبسط - MediChat</h1>
+        <p><strong>نظام قاعدة بيانات مبسط وموثوق</strong></p>
+        
+        <div class="test-section">
+            <h3>1. اختبار تحميل النظام</h3>
+            <button class="btn" onclick="testSystemLoad()">فحص تحميل النظام</button>
+            <div id="system-result" class="result info">انقر الزر للاختبار...</div>
+        </div>
+        
+        <div class="test-section">
+            <h3>2. اختبار الاتصال</h3>
+            <button class="btn" onclick="testConnection()">اختبار الاتصال</button>
+            <div id="connection-result" class="result info">انقر الزر للاختبار...</div>
+        </div>
+        
+        <div class="test-section">
+            <h3>3. اختبار قراءة البيانات</h3>
+            <button class="btn" onclick="testRead()">قراءة الأطباء</button>
+            <div id="read-result" class="result info">انقر الزر للاختبار...</div>
+        </div>
+        
+        <div class="test-section">
+            <h3>4. اختبار إضافة البيانات</h3>
+            <button class="btn" onclick="testAdd()">إضافة طبيب تجريبي</button>
+            <div id="add-result" class="result info">انقر الزر للاختبار...</div>
+        </div>
+        
+        <div class="test-section">
+            <h3>5. اختبار شامل</h3>
+            <button class="btn success" onclick="runFullTest()">تشغيل اختبار شامل</button>
+            <div id="full-result" class="result info">انقر الزر للاختبار...</div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="simple-database.js"></script>
+
+    <script>
+        function testSystemLoad() {
+            const resultDiv = document.getElementById('system-result');
+            
+            const checks = {
+                'simple-database.js محمل': typeof window.simpleDB !== 'undefined',
+                'وظيفة testConnection متوفرة': typeof window.simpleDB?.testConnection === 'function',
+                'وظيفة getAllDoctors متوفرة': typeof window.simpleDB?.getAllDoctors === 'function',
+                'وظيفة addDoctor متوفرة': typeof window.simpleDB?.addDoctor === 'function',
+                'وظيفة addDoctorToDatabase متوفرة': typeof window.addDoctorToDatabase === 'function',
+                'fetch API متوفر': typeof fetch !== 'undefined',
+                'localStorage متوفر': typeof localStorage !== 'undefined'
+            };
+            
+            let result = 'فحص تحميل النظام:\n\n';
+            let allGood = true;
+            
+            for (const [check, passed] of Object.entries(checks)) {
+                const status = passed ? '✅' : '❌';
+                result += `${status} ${check}\n`;
+                if (!passed) allGood = false;
+            }
+            
+            result += `\nالحالة العامة: ${allGood ? '✅ جميع المكونات محملة' : '❌ بعض المكونات مفقودة'}`;
+            
+            resultDiv.textContent = result;
+            resultDiv.className = allGood ? 'result success' : 'result error';
+        }
+
+        async function testConnection() {
+            const resultDiv = document.getElementById('connection-result');
+            resultDiv.textContent = '🔄 اختبار الاتصال...';
+            resultDiv.className = 'result info';
+            
+            try {
+                if (!window.simpleDB) {
+                    throw new Error('النظام المبسط غير محمل');
+                }
+                
+                const connected = await window.simpleDB.testConnection();
+                
+                if (connected) {
+                    resultDiv.textContent = '✅ الاتصال ناجح!\n\nقاعدة البيانات متاحة ويمكن الوصول إليها.';
+                    resultDiv.className = 'result success';
+                    return true;
+                } else {
+                    resultDiv.textContent = '❌ فشل الاتصال!\n\nقاعدة البيانات غير متاحة.';
+                    resultDiv.className = 'result error';
+                    return false;
+                }
+            } catch (error) {
+                resultDiv.textContent = `❌ خطأ في الاتصال: ${error.message}`;
+                resultDiv.className = 'result error';
+                return false;
+            }
+        }
+
+        async function testRead() {
+            const resultDiv = document.getElementById('read-result');
+            resultDiv.textContent = '🔄 اختبار قراءة البيانات...';
+            resultDiv.className = 'result info';
+            
+            try {
+                if (!window.simpleDB) {
+                    throw new Error('النظام المبسط غير محمل');
+                }
+                
+                const doctors = await window.simpleDB.getAllDoctors();
+                
+                if (doctors && doctors.length > 0) {
+                    resultDiv.textContent = `✅ قراءة البيانات ناجحة!\n\nعدد الأطباء: ${doctors.length}\n\nأول 3 أطباء:\n${JSON.stringify(doctors.slice(0, 3).map(d => ({id: d.id, name: d.name, specialty: d.specialty})), null, 2)}`;
+                    resultDiv.className = 'result success';
+                    return true;
+                } else {
+                    resultDiv.textContent = '⚠️ لم يتم العثور على أطباء في قاعدة البيانات';
+                    resultDiv.className = 'result error';
+                    return false;
+                }
+            } catch (error) {
+                resultDiv.textContent = `❌ خطأ في قراءة البيانات: ${error.message}`;
+                resultDiv.className = 'result error';
+                return false;
+            }
+        }
+
+        async function testAdd() {
+            const resultDiv = document.getElementById('add-result');
+            resultDiv.textContent = '🔄 اختبار إضافة البيانات...';
+            resultDiv.className = 'result info';
+            
+            try {
+                if (!window.addDoctorToDatabase) {
+                    throw new Error('وظيفة إضافة الطبيب غير متوفرة');
+                }
+                
+                const testDoctor = {
+                    name: `د. اختبار مبسط ${Date.now()}`,
+                    specialty: 'طبيب اختبار مبسط',
+                    image: 'https://via.placeholder.com/200',
+                    active: true,
+                    whatsapp: '212600000666',
+                    price: 70,
+                    experience: 6,
+                    bio: 'طبيب تجريبي للنظام المبسط',
+                    education: 'دكتوراه في الطب',
+                    languages: 'العربية',
+                    paymentLink: 'https://www.paypal.com/ncp/payment/MMDRLRBAM8P5C',
+                    showOnHomepage: false
+                };
+                
+                const result = await window.addDoctorToDatabase(testDoctor);
+                
+                if (result.success) {
+                    if (result.source === 'database') {
+                        resultDiv.textContent = `✅ إضافة البيانات ناجحة!\n\nتم إضافة الطبيب في قاعدة البيانات:\n${JSON.stringify(result.data, null, 2)}`;
+                        resultDiv.className = 'result success';
+                    } else {
+                        resultDiv.textContent = `⚠️ تم إضافة الطبيب محلياً فقط\n\nالسبب: ${result.message || 'قاعدة البيانات غير متاحة'}`;
+                        resultDiv.className = 'result error';
+                    }
+                    return result.source === 'database';
+                } else {
+                    resultDiv.textContent = `❌ فشل في إضافة الطبيب: ${result.error}`;
+                    resultDiv.className = 'result error';
+                    return false;
+                }
+            } catch (error) {
+                resultDiv.textContent = `❌ خطأ في إضافة البيانات: ${error.message}`;
+                resultDiv.className = 'result error';
+                return false;
+            }
+        }
+
+        async function runFullTest() {
+            const resultDiv = document.getElementById('full-result');
+            resultDiv.textContent = '🔄 تشغيل اختبار شامل...\n\n';
+            resultDiv.className = 'result info';
+            
+            const tests = [
+                { name: 'تحميل النظام', func: () => { testSystemLoad(); return true; } },
+                { name: 'الاتصال', func: testConnection },
+                { name: 'قراءة البيانات', func: testRead },
+                { name: 'إضافة البيانات', func: testAdd }
+            ];
+            
+            let results = 'نتائج الاختبار الشامل:\n\n';
+            let passedTests = 0;
+            
+            for (const test of tests) {
+                try {
+                    results += `🔄 ${test.name}... `;
+                    const success = await test.func();
+                    if (success) {
+                        results += '✅ نجح\n';
+                        passedTests++;
+                    } else {
+                        results += '❌ فشل\n';
+                    }
+                } catch (error) {
+                    results += `❌ فشل: ${error.message}\n`;
+                }
+                
+                // Add delay between tests
+                await new Promise(resolve => setTimeout(resolve, 1000));
+            }
+            
+            results += `\n📊 النتيجة النهائية: ${passedTests}/${tests.length} اختبارات نجحت\n\n`;
+            
+            if (passedTests === tests.length) {
+                results += '🎉 ممتاز! جميع الاختبارات نجحت!\n';
+                results += 'النظام المبسط يعمل بشكل مثالي.\n';
+                results += 'يمكنك الآن إضافة الأطباء في لوحة الإدارة بنجاح.';
+                resultDiv.className = 'result success';
+            } else if (passedTests >= 3) {
+                results += '⚠️ معظم الاختبارات نجحت.\n';
+                results += 'النظام يعمل لكن قد تكون هناك مشاكل طفيفة.';
+                resultDiv.className = 'result info';
+            } else {
+                results += '❌ فشلت معظم الاختبارات.\n';
+                results += 'هناك مشاكل تحتاج إصلاح.';
+                resultDiv.className = 'result error';
+            }
+            
+            resultDiv.textContent = results;
+        }
+
+        // Auto-run system load test on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(testSystemLoad, 1000);
+        });
+    </script>
+</body>
+</html>

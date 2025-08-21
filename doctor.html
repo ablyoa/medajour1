@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملف الطبيب - Medrapide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="main-header">
+        <!-- Header content will be generated here by JavaScript -->
+    </header>
+
+    <main class="container">
+        <!-- Loading State -->
+        <div id="loading-state" class="loading-container">
+            <div class="loading-spinner"></div>
+            <p>جاري تحميل بيانات الطبيب...</p>
+        </div>
+
+        <!-- Error State -->
+        <div id="error-state" class="error-container" style="display: none;">
+            <div class="error-content">
+                <h2>عذراً، لم يتم العثور على الطبيب</h2>
+                <p>الطبيب المطلوب غير موجود أو تم حذفه.</p>
+                <a href="all-doctors.html" class="btn">العودة إلى جميع الأطباء</a>
+            </div>
+        </div>
+
+        <!-- Doctor Profile Content -->
+        <div id="doctor-profile-content" style="display: none;">
+            <!-- Enhanced Back Button -->
+            <div class="page-header">
+                <a href="javascript:void(0)" class="back-link" onclick="smartGoBack()">← العودة</a>
+                <h1 id="page-title">ملف الطبيب</h1>
+            </div>
+
+            <!-- Doctor Profile Card -->
+            <div class="doctor-profile-card">
+                <div class="profile-header">
+                    <div class="doctor-image-container">
+                        <img id="doctor-image" src="" alt="صورة الطبيب" class="doctor-image">
+                        <div class="status-badge" id="doctor-status-badge">
+                            <span id="doctor-status-text">متاح</span>
+                        </div>
+                    </div>
+
+                    <div class="doctor-info">
+                        <h1 id="doctor-name" class="doctor-name"></h1>
+                        <p id="doctor-specialty" class="doctor-specialty"></p>
+
+                        <div class="doctor-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">سنوات الخبرة</span>
+                                <span id="doctor-experience" class="stat-value"></span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">سعر الاستشارة</span>
+                                <span id="doctor-price" class="stat-value"></span>
+                            </div>
+                        </div>
+
+                        <div class="doctor-languages">
+                            <span class="languages-label">اللغات:</span>
+                            <span id="doctor-languages" class="languages-text"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="profile-actions">
+                    <a id="whatsapp-btn" href="" target="_blank" class="btn whatsapp-btn large-btn">
+                        ابدأ الاستشارة (واتساب)
+                    </a>
+                    <a id="payment-btn" href="" target="_blank" class="btn pay-btn large-btn" onclick="trackPaymentClick()">
+                        ادفع الآن
+                    </a>
+                </div>
+
+                <!-- Payment Instructions -->
+                <div class="payment-instructions">
+                    <div class="instruction-card">
+                        <div class="instruction-icon">💳</div>
+                        <h3>تعليمات الدفع</h3>
+                        <div class="instruction-steps">
+                            <div class="instruction-step">
+                                <span class="step-number">1</span>
+                                <p>اضغط على زر "ادفع الآن" لإتمام عملية الدفع</p>
+                            </div>
+                            <div class="instruction-step">
+                                <span class="step-number">2</span>
+                                <p>بعد إتمام الدفع، خذ لقطة شاشة لرسالة الشكر أو إيصال الدفع</p>
+                            </div>
+                            <div class="instruction-step">
+                                <span class="step-number">3</span>
+                                <p>أرسل لقطة الشاشة للطبيب عبر واتساب لتأكيد الدفع وبدء الاستشارة</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Doctor Details -->
+                <div class="profile-details">
+                    <div class="detail-section">
+                        <h3>نبذة تعريفية</h3>
+                        <p id="doctor-bio" class="detail-text"></p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>المؤهلات العلمية</h3>
+                        <p id="doctor-education" class="detail-text"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Doctors Section -->
+            <div class="related-doctors-section">
+                <h2>أطباء آخرون في نفس التخصص</h2>
+                <div id="related-doctors-container" class="related-doctors-grid">
+                    <!-- Related doctors will be injected here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer id="main-footer">
+        <!-- Footer content will be generated here by JavaScript -->
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="simple-database.js"></script>
+    <script src="script.js"></script>
+    <script src="dynamic-doctor-profile.js"></script>
+    <script src="smart-navigation.js"></script>
+</body>
+</html>

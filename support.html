@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدعم الفني - Medrapide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="main-header">
+        <!-- Navbar content will be generated here by JavaScript -->
+    </header>
+
+    <main>
+        <div class="container">
+            <a href="index.html" class="back-link">&larr; العودة إلى الرئيسية</a>
+            
+            <div class="support-content">
+                <!-- Introduction Card -->
+                <div class="intro-card">
+                    <div class="intro-icon">🎧</div>
+                    <h1>الدعم الفني</h1>
+                    <p class="intro-description">
+                        نحن هنا لمساعدتك في حل أي مشاكل تقنية أو استفسارات حول استخدام الموقع. 
+                        فريق الدعم الفني متاح لمساعدتك على مدار الساعة.
+                    </p>
+                </div>
+
+
+
+                <!-- Support Form Card -->
+                <div class="form-card">
+                    <h2>نموذج طلب الدعم</h2>
+                    <form id="support-form" class="support-form">
+                        <div class="form-group">
+                            <label for="issue-category">نوع المشكلة *</label>
+                            <select id="issue-category" name="issueCategory" required>
+                                <option value="">اختر نوع المشكلة</option>
+                                <option value="payment">مشكلة في الدفع</option>
+                                <option value="technical">مشكلة تقنية</option>
+                                <option value="suggestion">نصح لتحسين الموقع</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="issue-description">وصف المشكلة بالتفصيل *</label>
+                            <textarea id="issue-description" name="issueDescription" rows="8" required
+                                placeholder="اكتب تفاصيل المشكلة أو الاستفسار هنا..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn submit-btn">
+                            إرسال طلب الدعم
+                        </button>
+                    </form>
+                </div>
+
+
+            </div>
+        </div>
+    </main>
+
+    <footer id="main-footer">
+        <!-- Footer content will be generated here by JavaScript -->
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>تم إرسال طلب الدعم بنجاح!</h3>
+                <span class="close-modal" onclick="closeSuccessModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="success-icon">✅</div>
+                <p>شكراً لك على تواصلك معنا. تم استلام طلب الدعم وسيتم الرد عليك في أقرب وقت ممكن.</p>
+                <p><strong>رقم التذكرة:</strong> <span id="ticket-number"></span></p>
+                <p><strong>الأولوية:</strong> <span id="ticket-priority"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+    <script src="support.js"></script>
+    <script src="smart-navigation.js"></script>
+</body>
+</html>

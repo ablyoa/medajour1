@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الإدارة - Medrapide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="main-header">
+        <!-- Navbar is loaded by script.js -->
+    </header>
+
+    <main>
+        <div class="container">
+            <a href="index.html" class="back-link">&larr; العودة إلى الرئيسية</a>
+            <h1>لوحة تحكم الإدارة</h1>
+
+            <!-- Stats Section -->
+            <section class="stats-section">
+                <div class="stat-card total-doctors">
+                    <div class="stat-icon">👨‍⚕️</div>
+                    <div class="stat-content">
+                        <h3>إجمالي الأطباء</h3>
+                        <p id="total-doctors-stat">0</p>
+                        <small>جميع الأطباء المسجلين</small>
+                    </div>
+                </div>
+                <div class="stat-card active-doctors">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-content">
+                        <h3>الأطباء النشطين</h3>
+                        <p id="active-doctors-stat">0</p>
+                        <small>متاحين للاستشارة</small>
+                    </div>
+                </div>
+                <div class="stat-card inactive-doctors">
+                    <div class="stat-icon">⏸️</div>
+                    <div class="stat-content">
+                        <h3>الأطباء غير النشطين</h3>
+                        <p id="inactive-doctors-stat">0</p>
+                        <small>غير متاحين حاليًا</small>
+                    </div>
+                </div>
+                <div class="stat-card revenue">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-content">
+                        <h3>متوسط سعر الاستشارة</h3>
+                        <p id="average-price-stat">0 درهم</p>
+                        <small>السعر المتوسط</small>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="quick-actions-section">
+                <h2>إجراءات سريعة</h2>
+                <div class="quick-actions">
+                    <button class="action-btn add-doctor-btn" onclick="openAddDoctorModal()">
+                        <span class="action-icon">➕</span>
+                        إضافة طبيب جديد
+                    </button>
+                    <button class="action-btn export-btn" onclick="exportDoctorsData()">
+                        <span class="action-icon">📊</span>
+                        تصدير البيانات
+                    </button>
+                    <button class="action-btn refresh-btn" onclick="refreshData()">
+                        <span class="action-icon">🔄</span>
+                        تحديث البيانات
+                    </button>
+                    <button class="action-btn password-btn" onclick="openPasswordSection()">
+                        <span class="action-icon">🔐</span>
+                        إدارة كلمات السر
+                    </button>
+                    <button class="action-btn links-btn" onclick="openLinksModal()">
+                        <span class="action-icon">🔗</span>
+                        إدارة الروابط
+                    </button>
+                    <button class="action-btn notifications-btn" onclick="openNotificationsModal()">
+                        <span class="action-icon">🔔</span>
+                        الإشعارات
+                        <span id="notifications-badge" class="notification-badge" style="display: none;">0</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Doctors Management Section -->
+            <section class="doctors-management-section">
+                <div class="section-header">
+                    <h2>إدارة الأطباء</h2>
+                    <div class="filters">
+                        <select id="status-filter" onchange="filterDoctors()">
+                            <option value="all">جميع الأطباء</option>
+                            <option value="active">النشطين فقط</option>
+                            <option value="inactive">غير النشطين فقط</option>
+                        </select>
+                        <input type="text" id="search-input" placeholder="البحث عن طبيب..." onkeyup="searchDoctors()">
+                    </div>
+                </div>
+
+                <div class="doctors-grid" id="doctors-grid">
+                    <!-- Doctor cards will be injected here -->
+                </div>
+            </section>
+
+            <!-- Password Management Section -->
+            <section class="password-management-section" id="password-section" style="display: none;">
+                <div class="section-header">
+                    <h2>إدارة كلمات السر</h2>
+                    <button class="btn close-section-btn" onclick="closePasswordSection()">إغلاق</button>
+                </div>
+
+                <div class="password-cards">
+                    <div class="password-card">
+                        <h3>كلمة سر الأطباء</h3>
+                        <div class="password-display">
+                            <input type="password" id="doctor-password-display" value="doctor7" readonly>
+                            <button class="btn small-btn" onclick="togglePasswordVisibility('doctor-password-display')">👁️</button>
+                        </div>
+                        <div class="password-actions">
+                            <button class="btn edit-btn" onclick="editPassword('doctor')">تعديل</button>
+                        </div>
+                    </div>
+
+                    <div class="password-card">
+                        <h3>كلمة سر السكرتاريا</h3>
+                        <div class="password-display">
+                            <input type="password" id="secretary-password-display" value="supocrita1" readonly>
+                            <button class="btn small-btn" onclick="togglePasswordVisibility('secretary-password-display')">👁️</button>
+                        </div>
+                        <div class="password-actions">
+                            <button class="btn edit-btn" onclick="editPassword('secretary')">تعديل</button>
+                        </div>
+                    </div>
+
+                    <div class="password-card">
+                        <h3>كلمة سر الإدارة</h3>
+                        <div class="password-display">
+                            <input type="password" id="admin-password-display" value="admin1" readonly>
+                            <button class="btn small-btn" onclick="togglePasswordVisibility('admin-password-display')">👁️</button>
+                        </div>
+                        <div class="password-actions">
+                            <button class="btn edit-btn" onclick="editPassword('admin')">تعديل</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Enhanced Add Doctor Modal -->
+            <div id="add-doctor-modal" class="modal enhanced-modal">
+                <div class="modal-content enhanced-modal-content">
+                    <div class="modal-header">
+                        <h3>إضافة طبيب جديد</h3>
+                        <span class="close" onclick="closeAddDoctorModal()">&times;</span>
+                    </div>
+
+                    <form id="add-doctor-form" class="enhanced-form">
+                        <!-- Basic Information -->
+                        <div class="form-section">
+                            <h4>المعلومات الأساسية</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="new-doctor-name">الاسم الكامل</label>
+                                    <input type="text" id="new-doctor-name" required placeholder="د. محمد أحمد">
+                                </div>
+                                <div class="form-group">
+                                    <label for="new-doctor-specialty">التخصص</label>
+                                    <select id="new-doctor-specialty" required>
+                                        <option value="">اختر التخصص</option>
+                                        <option value="طبيبة عامة">طبيبة عامة</option>
+                                        <option value="طبيب عام">طبيب عام</option>
+                                        <option value="طبيبة صيدلية">طبيبة صيدلية</option>
+                                        <option value="طبيب صيدلة">طبيب صيدلة</option>
+                                        <option value="طبيب أسنان">طبيب أسنان</option>
+                                        <option value="طبيبة أسنان">طبيبة أسنان</option>
+                                        <option value="أخصائي أمراض القلب">أخصائي أمراض القلب</option>
+                                        <option value="أخصائية أمراض القلب">أخصائية أمراض القلب</option>
+                                        <option value="طبيبة أطفال">طبيبة أطفال</option>
+                                        <option value="طبيب أطفال">طبيب أطفال</option>
+                                        <option value="أخصائي أمراض جلدية">أخصائي أمراض جلدية</option>
+                                        <option value="أخصائية أمراض جلدية">أخصائية أمراض جلدية</option>
+                                        <option value="طبيبة نساء وتوليد">طبيبة نساء وتوليد</option>
+                                        <option value="طبيب عظام">طبيب عظام</option>
+                                        <option value="طبيبة عظام">طبيبة عظام</option>
+                                        <option value="طبيب عيون">طبيب عيون</option>
+                                        <option value="طبيبة عيون">طبيبة عيون</option>
+                                        <option value="طبيب أنف وأذن وحنجرة">طبيب أنف وأذن وحنجرة</option>
+                                        <option value="طبيبة أنف وأذن وحنجرة">طبيبة أنف وأذن وحنجرة</option>
+                                        <option value="طبيب نفسي">طبيب نفسي</option>
+                                        <option value="طبيبة نفسية">طبيبة نفسية</option>
+                                        <option value="طبيب باطنة">طبيب باطنة</option>
+                                        <option value="طبيبة باطنة">طبيبة باطنة</option>
+                                        <option value="أخصائي تغذية">أخصائي تغذية</option>
+                                        <option value="أخصائية تغذية">أخصائية تغذية</option>
+                                        <option value="طبيب طوارئ">طبيب طوارئ</option>
+                                        <option value="طبيبة طوارئ">طبيبة طوارئ</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="new-doctor-price">سعر الاستشارة (درهم)</label>
+                                    <input type="number" id="new-doctor-price" min="50" max="1000" value="50" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="new-doctor-experience">سنوات الخبرة</label>
+                                    <input type="number" id="new-doctor-experience" min="1" max="50" value="5" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="new-doctor-whatsapp">رقم الواتساب (مع رمز الدولة)</label>
+                                <input type="tel" id="new-doctor-whatsapp" required placeholder="212600000000">
+                            </div>
+                        </div>
+
+                        <!-- Image Upload -->
+                        <div class="form-section">
+                            <h4>الصورة الشخصية</h4>
+                            <div class="form-group image-upload-group">
+                                <div class="image-upload-container">
+                                    <input type="hidden" id="new-doctor-image" required>
+                                    <div class="upload-area" onclick="openNewDoctorImageUpload()">
+                                        <div class="upload-content">
+                                            <div class="upload-icon">📷</div>
+                                            <div class="upload-text">انقر لاختيار صورة من جهازك</div>
+                                            <div class="upload-hint">PNG, JPG, JPEG (أقل من 5 ميجابايت)</div>
+                                        </div>
+                                    </div>
+                                    <input type="file" id="new-doctor-image-file" accept="image/png,image/jpeg,image/jpg" style="display: none;">
+                                    <div id="new-doctor-image-preview" class="image-preview" style="display: none;">
+                                        <img id="new-doctor-preview-image" src="" alt="معاينة الصورة">
+                                        <button type="button" class="btn change-image-btn" onclick="openNewDoctorImageUpload()">تغيير الصورة</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Additional Information -->
+                        <div class="form-section">
+                            <h4>معلومات إضافية</h4>
+                            <div class="form-group">
+                                <label for="new-doctor-bio">نبذة تعريفية</label>
+                                <textarea id="new-doctor-bio" rows="3" placeholder="اكتب نبذة مختصرة عن الطبيب وخبرته..."></textarea>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="new-doctor-education">المؤهلات العلمية</label>
+                                    <input type="text" id="new-doctor-education" placeholder="دكتوراه في الطب من جامعة...">
+                                </div>
+                                <div class="form-group">
+                                    <label for="new-doctor-languages">اللغات</label>
+                                    <input type="text" id="new-doctor-languages" placeholder="العربية، الإنجليزية، الفرنسية">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal-actions">
+                            <button type="submit" class="btn submit-btn">إضافة الطبيب</button>
+                            <button type="button" class="btn secondary-btn" onclick="closeAddDoctorModal()">إلغاء</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Quick Edit Modal removed - using direct navigation to edit page -->
+
+    <footer id="main-footer">
+        <!-- Footer is loaded by script.js -->
+    </footer>
+
+    <script>
+        // Check authentication before loading page
+        function checkAdminAuth() {
+            const isLoggedIn = sessionStorage.getItem('adminLoggedIn');
+            const loginTime = sessionStorage.getItem('adminLoginTime');
+            const currentTime = Date.now();
+            const sessionDuration = 24 * 60 * 60 * 1000; // 24 hours
+
+            if (!isLoggedIn || !loginTime || (currentTime - loginTime > sessionDuration)) {
+                // Clear expired session
+                sessionStorage.removeItem('adminLoggedIn');
+                sessionStorage.removeItem('adminLoginTime');
+
+                // Redirect to login
+                window.location.href = 'admin-login.html';
+                return false;
+            }
+            return true;
+        }
+
+        // Check auth immediately
+        if (!checkAdminAuth()) {
+            document.body.style.display = 'none';
+        }
+
+        // Password management functions
+        function openPasswordSection() {
+            document.getElementById('password-section').style.display = 'block';
+            document.getElementById('password-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function closePasswordSection() {
+            document.getElementById('password-section').style.display = 'none';
+        }
+
+        function togglePasswordVisibility(inputId) {
+            const input = document.getElementById(inputId);
+            const button = input.nextElementSibling;
+
+            if (input.type === 'password') {
+                input.type = 'text';
+                button.textContent = '🙈';
+            } else {
+                input.type = 'password';
+                button.textContent = '👁️';
+            }
+        }
+
+        function editPassword(type) {
+            const inputId = type + '-password-display';
+            const input = document.getElementById(inputId);
+            const currentPassword = input.value;
+
+            // تحديد النص المناسب لكل نوع
+            const typeNames = {
+                'doctor': 'الأطباء',
+                'secretary': 'السكرتاريا',
+                'admin': 'الإدارة'
+            };
+
+            const newPassword = prompt(`أدخل كلمة السر الجديدة لـ${typeNames[type]}:`, currentPassword);
+
+            if (newPassword && newPassword.trim() !== '') {
+                if (confirm(`هل أنت متأكد من تغيير كلمة السر إلى: ${newPassword}؟`)) {
+                    input.value = newPassword.trim();
+
+                    // Store in localStorage for persistence
+                    localStorage.setItem(type + 'Password', newPassword.trim());
+
+                    alert(`تم تغيير كلمة سر ${typeNames[type]} بنجاح!`);
+
+                    console.log(`🔐 Password updated for ${type}: ${newPassword.trim()}`);
+                }
+            }
+        }
+
+        // Load saved passwords on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const doctorPassword = localStorage.getItem('doctorPassword') || 'doctor7';
+            const secretaryPassword = localStorage.getItem('secretaryPassword') || 'supocrita1';
+            const adminPassword = localStorage.getItem('adminPassword') || 'admin1';
+
+            document.getElementById('doctor-password-display').value = doctorPassword;
+            document.getElementById('secretary-password-display').value = secretaryPassword;
+            document.getElementById('admin-password-display').value = adminPassword;
+
+            console.log('🔐 Passwords loaded:', {
+                doctor: doctorPassword,
+                secretary: secretaryPassword,
+                admin: adminPassword
+            });
+
+            // Add logout button
+            const container = document.querySelector('.container');
+            if (container) {
+                const logoutBtn = document.createElement('button');
+                logoutBtn.className = 'btn logout-btn';
+                logoutBtn.innerHTML = '🚪 تسجيل الخروج';
+                logoutBtn.onclick = function() {
+                    if (confirm('هل أنت متأكد من تسجيل الخروج؟')) {
+                        sessionStorage.removeItem('adminLoggedIn');
+                        sessionStorage.removeItem('adminLoginTime');
+                        window.location.href = 'admin-login.html';
+                    }
+                };
+                logoutBtn.style.cssText = 'position: absolute; top: 20px; left: 20px; background: var(--danger-color); font-size: 0.9rem; padding: 10px 15px; z-index: 1000;';
+                container.style.position = 'relative';
+                container.appendChild(logoutBtn);
+            }
+        });
+    </script>
+
+    <!-- Links Management Modal -->
+    <div id="linksModal" class="modal links-modal">
+        <div class="modal-content links-modal-content">
+            <div class="modal-header links-modal-header">
+                <div class="header-content">
+                    <div class="header-icon">🔗</div>
+                    <div class="header-text">
+                        <h2>إدارة الروابط</h2>
+                        <p>تحكم في جميع روابط الموقع من مكان واحد</p>
+                    </div>
+                </div>
+                <button class="close-btn" onclick="closeLinksModal()">
+                    <span>&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body links-modal-body">
+                <!-- Payment Links Section -->
+                <div class="links-section payment-section">
+                    <div class="section-header">
+                        <div class="section-icon">💳</div>
+                        <div class="section-title">
+                            <h3>روابط الدفع</h3>
+                            <p>إعداد روابط الدفع الإلكتروني</p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="paypal-link">
+                            <span class="label-icon">🏦</span>
+                            رابط PayPal للدفع
+                        </label>
+                        <div class="input-wrapper">
+                            <input type="url" id="paypal-link" placeholder="https://www.paypal.com/ncp/payment/...">
+                            <div class="input-status" id="paypal-status"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Social Media Links Section -->
+                <div class="links-section social-section">
+                    <div class="section-header">
+                        <div class="section-icon">📱</div>
+                        <div class="section-title">
+                            <h3>روابط التواصل الاجتماعي</h3>
+                            <p>ربط حسابات التواصل الاجتماعي</p>
+                        </div>
+                    </div>
+
+                    <div class="social-grid">
+                        <div class="form-group">
+                            <label for="facebook-link">
+                                <span class="label-icon facebook-icon">📘</span>
+                                Facebook
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="url" id="facebook-link" placeholder="https://facebook.com/yourpage">
+                                <div class="input-status" id="facebook-status"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="twitter-link">
+                                <span class="label-icon twitter-icon">🐦</span>
+                                Twitter
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="url" id="twitter-link" placeholder="https://twitter.com/yourhandle">
+                                <div class="input-status" id="twitter-status"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="instagram-link">
+                                <span class="label-icon instagram-icon">📷</span>
+                                Instagram
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="url" id="instagram-link" placeholder="https://instagram.com/yourhandle">
+                                <div class="input-status" id="instagram-status"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="linkedin-link">
+                                <span class="label-icon linkedin-icon">💼</span>
+                                LinkedIn
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="url" id="linkedin-link" placeholder="https://linkedin.com/company/yourcompany">
+                                <div class="input-status" id="linkedin-status"></div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+
+                <!-- Contact Information Section -->
+                <div class="links-section contact-section">
+                    <div class="section-header">
+                        <div class="section-icon">📧</div>
+                        <div class="section-title">
+                            <h3>معلومات الاتصال</h3>
+                            <p>تحديث بيانات التواصل</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-grid">
+                        <div class="form-group">
+                            <label for="contact-email">
+                                <span class="label-icon">✉️</span>
+                                البريد الإلكتروني
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="email" id="contact-email" placeholder="contact@medichat.com">
+                                <div class="input-status" id="email-status"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-phone">
+                                <span class="label-icon">📞</span>
+                                رقم الهاتف
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="tel" id="contact-phone" placeholder="+212 6 00 00 00 00">
+                                <div class="input-status" id="phone-status"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer links-modal-footer">
+                <div class="footer-info">
+                    <span class="last-updated" id="last-updated"></span>
+                </div>
+                <div class="footer-actions">
+                    <button type="button" class="btn-secondary" onclick="closeLinksModal()">
+                        <span class="btn-icon">❌</span>
+                        إلغاء
+                    </button>
+                    <button type="button" class="btn-auto-save" onclick="toggleAutoSave()" id="auto-save-btn">
+                        <span class="btn-icon">🔄</span>
+                        <span class="auto-save-text">تفعيل الحفظ التلقائي</span>
+                    </button>
+                    <button type="button" class="btn-primary save-links-btn" onclick="saveLinks()">
+                        <span class="btn-icon">💾</span>
+                        حفظ التغييرات
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Links Modal Styles */
+        .links-modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .links-modal .modal-content {
+            position: relative;
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 0;
+            border: none;
+            width: 90%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .links-modal-header {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            padding: 25px 30px;
+            border-radius: 20px 20px 0 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .links-modal-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(180deg); }
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-icon {
+            font-size: 3em;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .header-text h2 {
+            margin: 0;
+            font-size: 2em;
+            font-weight: 700;
+        }
+
+        .header-text p {
+            margin: 5px 0 0 0;
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .links-modal-body {
+            padding: 30px;
+            max-height: 60vh;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #007bff #f1f1f1;
+        }
+
+        .links-modal-body::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .links-modal-body::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .links-modal-body::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            border-radius: 10px;
+        }
+
+        .links-section {
+            margin-bottom: 40px;
+            padding: 25px;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .links-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #007bff, #28a745, #ffc107, #dc3545);
+            background-size: 300% 100%;
+            animation: gradient-shift 3s ease infinite;
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .links-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .section-icon {
+            font-size: 2.5em;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .section-title h3 {
+            margin: 0;
+            color: #333;
+            font-size: 1.4em;
+            font-weight: 600;
+        }
+
+        .section-title p {
+            margin: 5px 0 0 0;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .social-grid,
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 1em;
+        }
+
+        .label-icon {
+            font-size: 1.2em;
+        }
+
+        .facebook-icon { color: #1877f2; }
+        .twitter-icon { color: #1da1f2; }
+        .instagram-icon { color: #e4405f; }
+        .linkedin-icon { color: #0077b5; }
+        .whatsapp-icon { color: #25d366; }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .input-wrapper input:focus {
+            outline: none;
+            border-color: #007bff;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .input-wrapper input:valid {
+            border-color: #28a745;
+        }
+
+        .input-wrapper input:invalid:not(:placeholder-shown) {
+            border-color: #dc3545;
+        }
+
+        .input-status {
+            position: absolute;
+            top: 50%;
+            left: 15px;
+            transform: translateY(-50%);
+            font-size: 1.2em;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .input-status.valid {
+            opacity: 1;
+            color: #28a745;
+        }
+
+        .input-status.invalid {
+            opacity: 1;
+            color: #dc3545;
+        }
+
+        .links-modal-footer {
+            padding: 25px 30px;
+            background: #f8f9fa;
+            border-top: 1px solid #e9ecef;
+            display: flex !important;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 0 0 20px 20px;
+            min-height: 80px;
+            flex-shrink: 0;
+        }
+
+        .footer-info {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .footer-actions {
+            display: flex !important;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .footer-actions button {
+            display: flex !important;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            white-space: nowrap;
+            min-width: 120px;
+            justify-content: center;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(108, 117, 125, 0.3);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            position: relative;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #218838, #1abc9c);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(40, 167, 69, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .save-links-btn {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            position: relative;
+        }
+
+        .save-links-btn:hover {
+            background: linear-gradient(135deg, #218838, #1abc9c);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(40, 167, 69, 0.4);
+        }
+
+        .save-links-btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-icon {
+            font-size: 1.1em;
+        }
+
+        .btn-auto-save {
+            background: linear-gradient(135deg, #ffc107, #e0a800);
+            color: #333;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-auto-save:hover {
+            background: linear-gradient(135deg, #e0a800, #d39e00);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 193, 7, 0.4);
+        }
+
+        .btn-auto-save.active {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+        }
+
+        .btn-auto-save.active:hover {
+            background: linear-gradient(135deg, #218838, #1abc9c);
+        }
+
+        .btn-auto-save .btn-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .btn-auto-save.active .btn-icon {
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .links-btn {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            transition: all 0.3s ease;
+        }
+
+        .links-btn:hover {
+            background: linear-gradient(135deg, #0056b3, #004085);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .links-modal .modal-content {
+                max-width: 95vw;
+                margin: 20px;
+            }
+
+            .social-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .header-icon {
+                font-size: 2em;
+            }
+
+            .header-text h2 {
+                font-size: 1.5em;
+            }
+
+            .footer-actions {
+                flex-direction: column !important;
+                width: 100%;
+                gap: 10px;
+            }
+
+            .footer-actions button {
+                width: 100% !important;
+                justify-content: center;
+                min-width: auto;
+                margin: 0;
+            }
+
+            .links-modal .modal-content {
+                width: 95% !important;
+                margin: 10px auto !important;
+                max-height: 95vh !important;
+            }
+
+            .links-modal-footer {
+                padding: 20px !important;
+            }
+        }
+
+        /* Force button visibility */
+        .footer-actions button {
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+
+        .save-links-btn,
+        .btn-auto-save,
+        .btn-secondary {
+            display: flex !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+    </style>
+
+    <script>
+        // Debug function to check buttons
+        function debugButtons() {
+            console.log('🔍 Debugging buttons...');
+            const modal = document.getElementById('linksModal');
+            const footerActions = document.querySelector('.footer-actions');
+            const buttons = document.querySelectorAll('.footer-actions button');
+
+            console.log('Modal:', modal);
+            console.log('Footer actions:', footerActions);
+            console.log('Buttons found:', buttons.length);
+
+            buttons.forEach((btn, i) => {
+                console.log(`Button ${i + 1}:`, {
+                    element: btn,
+                    display: getComputedStyle(btn).display,
+                    visibility: getComputedStyle(btn).visibility,
+                    opacity: getComputedStyle(btn).opacity,
+                    className: btn.className
+                });
+            });
+        }
+
+        // Call debug function when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(debugButtons, 1000);
+        });
+    </script>
+
+    <!-- Notifications Modal -->
+    <div id="notifications-modal" class="enhanced-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🔔 مركز الإشعارات</h3>
+                <span class="close-modal" onclick="closeNotificationsModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="notifications-container">
+                    <div class="notifications-header">
+                        <div class="notifications-tabs">
+                            <button class="tab-btn active" onclick="showNotificationsTab('all', this)">
+                                <span>الكل</span>
+                                <span id="all-count" class="tab-count"></span>
+                            </button>
+                            <button class="tab-btn" onclick="showNotificationsTab('applications', this)">
+                                <span>طلبات الانضمام</span>
+                                <span id="applications-count" class="tab-count"></span>
+                            </button>
+                            <button class="tab-btn" onclick="showNotificationsTab('mail', this)">
+                                <span>البريد</span>
+                                <span id="mail-count" class="tab-count"></span>
+                            </button>
+                            <button class="tab-btn" onclick="showNotificationsTab('system', this)">
+                                <span>النظام</span>
+                                <span id="system-count" class="tab-count"></span>
+                            </button>
+                        </div>
+                        <div class="notifications-actions">
+                            <button class="btn small-btn" onclick="markAllAsRead()">
+                                <i class="fas fa-check-double"></i> تحديد الكل كمقروء
+                            </button>
+                            <button class="btn small-btn danger" onclick="clearAllNotifications()">
+                                <i class="fas fa-trash"></i> مسح الكل
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="notifications-list" class="notifications-list">
+                        <!-- Notifications will be loaded here -->
+                    </div>
+
+                    <div id="no-notifications" class="no-notifications" style="display: none;">
+                        <div class="no-notifications-icon">🔔</div>
+                        <h4>لا توجد إشعارات</h4>
+                        <p>ستظهر الإشعارات الجديدة هنا</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="ultimate-fix.js"></script>
+    <script src="script.js"></script>
+    <script src="admin.js"></script>
+    <script src="debug-admin.js"></script>
+    <script src="app-updates.js"></script>
+    <script src="smart-navigation.js"></script>
+</body>
+</html>

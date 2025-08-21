@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الاختبار النهائي - MediChat</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+            direction: rtl;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 25px 0;
+            padding: 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+        .btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 8px;
+            font-size: 14px;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        .btn.success {
+            background: #28a745;
+        }
+        .btn.danger {
+            background: #dc3545;
+        }
+        .result {
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 الاختبار النهائي لقاعدة البيانات - MediChat</h1>
+        <p><strong>تم إصلاح جميع المشاكل الأمنية!</strong></p>
+        
+        <div class="test-section">
+            <h3>1. اختبار الاتصال الأساسي</h3>
+            <button class="btn" onclick="testBasicConnection()">اختبار الاتصال</button>
+            <div id="basic-result" class="result info">انقر الزر للاختبار...</div>
+        </div>
+        
+        <div class="test-section">
+            <h3>2. اختبار قراءة البيانات</h3>
+            <button class="btn" onclick="testRead()">قراءة الأطباء</button>
+            <div id="read-result" class="result info">انقر الزر للاختبار...</div>
+        </div>
+        
+        <div class="test-section">
+            <h3>3. اختبار إضافة البيانات</h3>
+            <button class="btn" onclick="testInsert()">إضافة طبيب تجريبي</button>
+            <div id="insert-result" class="result info">انقر الزر للاختبار...</div>
+        </div>
+        
+        <div class="test-section">
+            <h3>4. اختبار شامل نهائي</h3>
+            <button class="btn success" onclick="runFinalTest()">تشغيل اختبار شامل</button>
+            <div id="final-result" class="result info">انقر الزر للاختبار...</div>
+        </div>
+        
+        <div class="test-section">
+            <h3>5. تشخيص مفصل</h3>
+            <button class="btn" onclick="detailedDiagnosis()">تشخيص مفصل</button>
+            <div id="diagnosis-result" class="result info">انقر الزر للاختبار...</div>
+        </div>
+    </div>
+
+    <script>
+        const SUPABASE_URL = 'https://ekhufcrxwipalsuijhoj.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVraHVmY3J4d2lwYWxzdWlqaG9qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTMwOTA1NTAsImV4cCI6MjA2ODY2NjU1MH0.YSzimjCVoMzzUbNapGMap_aZ3UrSVNI_jwyBzlejcx0';
+
+        const headers = {
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`,
+            'Content-Type': 'application/json',
+            'Prefer': 'return=representation'
+        };
+
+        async function testBasicConnection() {
+            const resultDiv = document.getElementById('basic-result');
+            resultDiv.textContent = '🔄 اختبار الاتصال الأساسي...';
+            resultDiv.className = 'result info';
+            
+            try {
+                console.log('🔄 Testing basic connection...');
+                console.log('URL:', SUPABASE_URL);
+                console.log('Headers:', headers);
+                
+                const response = await fetch(`${SUPABASE_URL}/rest/v1/`, {
+                    method: 'GET',
+                    headers: headers
+                });
+
+                console.log('Response status:', response.status);
+                console.log('Response headers:', Object.fromEntries(response.headers.entries()));
+
+                if (response.ok) {
+                    resultDiv.textContent = `✅ الاتصال الأساسي ناجح!\n\nStatus: ${response.status}\nURL: ${SUPABASE_URL}`;
+                    resultDiv.className = 'result success';
+                    return true;
+                } else {
+                    const errorText = await response.text();
+                    resultDiv.textContent = `❌ فشل الاتصال الأساسي!\n\nStatus: ${response.status}\nError: ${errorText}`;
+                    resultDiv.className = 'result error';
+                    return false;
+                }
+            } catch (error) {
+                console.error('Connection test failed:', error);
+                resultDiv.textContent = `❌ خطأ في الاتصال: ${error.message}\n\nStack: ${error.stack}`;
+                resultDiv.className = 'result error';
+                return false;
+            }
+        }
+
+        async function testRead() {
+            const resultDiv = document.getElementById('read-result');
+            resultDiv.textContent = '🔄 اختبار قراءة البيانات...';
+            resultDiv.className = 'result info';
+            
+            try {
+                console.log('🔄 Testing read operation...');
+                
+                const response = await fetch(`${SUPABASE_URL}/rest/v1/doctors?select=id,name,specialty&limit=3`, {
+                    method: 'GET',
+                    headers: headers
+                });
+
+                console.log('Read response status:', response.status);
+
+                if (response.ok) {
+                    const doctors = await response.json();
+                    console.log('Read data:', doctors);
+                    
+                    resultDiv.textContent = `✅ قراءة البيانات ناجحة!\n\nعدد الأطباء: ${doctors.length}\nالبيانات:\n${JSON.stringify(doctors, null, 2)}`;
+                    resultDiv.className = 'result success';
+                    return true;
+                } else {
+                    const errorText = await response.text();
+                    console.error('Read failed:', response.status, errorText);
+                    
+                    resultDiv.textContent = `❌ فشل في قراءة البيانات!\n\nStatus: ${response.status}\nError: ${errorText}`;
+                    resultDiv.className = 'result error';
+                    return false;
+                }
+            } catch (error) {
+                console.error('Read test failed:', error);
+                resultDiv.textContent = `❌ خطأ في قراءة البيانات: ${error.message}`;
+                resultDiv.className = 'result error';
+                return false;
+            }
+        }
+
+        async function testInsert() {
+            const resultDiv = document.getElementById('insert-result');
+            resultDiv.textContent = '🔄 اختبار إضافة البيانات...';
+            resultDiv.className = 'result info';
+            
+            try {
+                console.log('🔄 Testing insert operation...');
+                
+                const testDoctor = {
+                    name: `د. اختبار نهائي ${Date.now()}`,
+                    specialty: 'طبيب اختبار نهائي',
+                    image: 'https://via.placeholder.com/200',
+                    active: true,
+                    whatsapp: '212600000777',
+                    price: 80,
+                    experience: 4,
+                    bio: 'طبيب تجريبي للاختبار النهائي',
+                    education: 'دكتوراه في الطب',
+                    languages: 'العربية',
+                    payment_link: 'https://www.paypal.com/ncp/payment/MMDRLRBAM8P5C',
+                    show_on_homepage: false
+                };
+
+                console.log('Insert data:', testDoctor);
+
+                const response = await fetch(`${SUPABASE_URL}/rest/v1/doctors`, {
+                    method: 'POST',
+                    headers: headers,
+                    body: JSON.stringify(testDoctor)
+                });
+
+                console.log('Insert response status:', response.status);
+
+                if (response.ok) {
+                    const result = await response.json();
+                    console.log('Insert result:', result);
+                    
+                    resultDiv.textContent = `✅ إضافة البيانات ناجحة!\n\nالطبيب المُضاف:\n${JSON.stringify(result, null, 2)}`;
+                    resultDiv.className = 'result success';
+                    return true;
+                } else {
+                    const errorText = await response.text();
+                    console.error('Insert failed:', response.status, errorText);
+                    
+                    resultDiv.textContent = `❌ فشل في إضافة البيانات!\n\nStatus: ${response.status}\nError: ${errorText}`;
+                    resultDiv.className = 'result error';
+                    return false;
+                }
+            } catch (error) {
+                console.error('Insert test failed:', error);
+                resultDiv.textContent = `❌ خطأ في إضافة البيانات: ${error.message}`;
+                resultDiv.className = 'result error';
+                return false;
+            }
+        }
+
+        async function runFinalTest() {
+            const resultDiv = document.getElementById('final-result');
+            resultDiv.textContent = '🔄 تشغيل الاختبار الشامل النهائي...\n\n';
+            resultDiv.className = 'result info';
+            
+            const tests = [
+                { name: 'الاتصال الأساسي', func: testBasicConnection },
+                { name: 'قراءة البيانات', func: testRead },
+                { name: 'إضافة البيانات', func: testInsert }
+            ];
+            
+            let results = 'نتائج الاختبار الشامل النهائي:\n\n';
+            let passedTests = 0;
+            
+            for (const test of tests) {
+                try {
+                    results += `🔄 ${test.name}... `;
+                    const success = await test.func();
+                    if (success) {
+                        results += '✅ نجح\n';
+                        passedTests++;
+                    } else {
+                        results += '❌ فشل\n';
+                    }
+                } catch (error) {
+                    results += `❌ فشل: ${error.message}\n`;
+                }
+                
+                // Add delay between tests
+                await new Promise(resolve => setTimeout(resolve, 1000));
+            }
+            
+            results += `\n📊 النتيجة النهائية: ${passedTests}/${tests.length} اختبارات نجحت\n\n`;
+            
+            if (passedTests === tests.length) {
+                results += '🎉 ممتاز! جميع الاختبارات نجحت!\n';
+                results += 'قاعدة البيانات تعمل بشكل مثالي.\n';
+                results += 'يمكنك الآن إضافة الأطباء في لوحة الإدارة بنجاح.';
+                resultDiv.className = 'result success';
+            } else {
+                results += '⚠️ لا تزال هناك مشاكل تحتاج إصلاح.\n';
+                results += 'راجع التفاصيل أعلاه لمعرفة المشكلة.';
+                resultDiv.className = 'result error';
+            }
+            
+            resultDiv.textContent = results;
+        }
+
+        async function detailedDiagnosis() {
+            const resultDiv = document.getElementById('diagnosis-result');
+            resultDiv.textContent = '🔄 تشغيل تشخيص مفصل...';
+            resultDiv.className = 'result info';
+            
+            const diagnosis = {
+                'معلومات المتصفح': {
+                    'User Agent': navigator.userAgent,
+                    'اللغة': navigator.language,
+                    'Platform': navigator.platform,
+                    'Online': navigator.onLine
+                },
+                'معلومات الشبكة': {
+                    'URL الحالي': window.location.href,
+                    'Protocol': window.location.protocol,
+                    'Host': window.location.host
+                },
+                'إعدادات Supabase': {
+                    'URL': SUPABASE_URL,
+                    'API Key (أول 20 حرف)': SUPABASE_KEY.substring(0, 20) + '...',
+                    'Headers': headers
+                },
+                'دعم المتصفح': {
+                    'fetch': typeof fetch !== 'undefined' ? '✅ متوفر' : '❌ غير متوفر',
+                    'localStorage': typeof localStorage !== 'undefined' ? '✅ متوفر' : '❌ غير متوفر',
+                    'JSON': typeof JSON !== 'undefined' ? '✅ متوفر' : '❌ غير متوفر'
+                }
+            };
+            
+            // Test CORS
+            try {
+                const corsTest = await fetch(`${SUPABASE_URL}/rest/v1/`, {
+                    method: 'OPTIONS',
+                    headers: headers
+                });
+                diagnosis['اختبار CORS'] = {
+                    'Status': corsTest.status,
+                    'Headers': Object.fromEntries(corsTest.headers.entries())
+                };
+            } catch (error) {
+                diagnosis['اختبار CORS'] = `❌ فشل: ${error.message}`;
+            }
+            
+            resultDiv.textContent = JSON.stringify(diagnosis, null, 2);
+            resultDiv.className = 'result info';
+        }
+
+        // Auto-run basic connection test on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(testBasicConnection, 1000);
+        });
+    </script>
+</body>
+</html>

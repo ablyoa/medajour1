@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تخصص - Medrapide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="main-header">
+        <!-- Navbar content will be generated here by JavaScript -->
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="page-header">
+                <a href="all-specialties.html" class="back-link">← رجوع</a>
+                
+                <div class="specialty-header-info">
+                    <div class="specialty-icon-large" id="specialty-icon-large">
+                        👨‍⚕️
+                    </div>
+                    <div class="specialty-details">
+                        <h1 id="specialty-name-title">جاري التحميل...</h1>
+                        <p class="specialty-description" id="specialty-description">
+                            تصفح جميع الأطباء المتخصصين في هذا المجال
+                        </p>
+                        <div class="specialty-stats-inline">
+                            <span class="stat-inline">
+                                <strong id="doctors-count">0</strong> طبيب متاح
+                            </span>
+                            <span class="stat-inline">
+                                <strong id="total-doctors-count">0</strong> إجمالي الأطباء
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters Section -->
+            <div class="filters-section">
+                <div class="filters-container">
+                    <div class="filter-group">
+                        <label for="status-filter">الحالة:</label>
+                        <select id="status-filter" onchange="filterSpecialtyDoctors()">
+                            <option value="active">النشطين فقط</option>
+                            <option value="all">جميع الأطباء</option>
+                            <option value="inactive">غير النشطين</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="search-doctors">البحث:</label>
+                        <input type="text" id="search-doctors" placeholder="ابحث عن طبيب..." onkeyup="filterSpecialtyDoctors()">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="sort-doctors">الترتيب:</label>
+                        <select id="sort-doctors" onchange="filterSpecialtyDoctors()">
+                            <option value="name">الاسم</option>
+                            <option value="experience">سنوات الخبرة</option>
+                            <option value="price">السعر</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section">
+                <div class="results-header">
+                    <h2 id="results-count">جاري التحميل...</h2>
+                    <div class="view-toggle">
+                        <button class="view-btn active" data-view="grid" onclick="toggleSpecialtyView('grid')">
+                            <span>⊞</span> شبكة
+                        </button>
+                        <button class="view-btn" data-view="list" onclick="toggleSpecialtyView('list')">
+                            <span>☰</span> قائمة
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="specialty-doctors-container" class="doctors-grid">
+                    <!-- Doctor cards will be injected here by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Related Specialties -->
+            <div class="related-specialties-section">
+                <h2>تخصصات ذات صلة</h2>
+                <div id="related-specialties-container" class="related-specialties-grid">
+                    <!-- Related specialties will be injected here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer id="main-footer">
+        <!-- Footer content will be generated here by JavaScript -->
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="simple-database.js"></script>
+    <script src="script.js"></script>
+    <script src="backend.js"></script>
+    <script src="app-updates.js"></script>
+    <script src="specialty.js"></script>
+    <script src="smart-navigation.js"></script>
+</body>
+</html>

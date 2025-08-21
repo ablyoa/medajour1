@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار قاعدة البيانات - MediChat</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .test-section h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        .btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        .result {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>اختبار قاعدة بيانات MediChat</h1>
+        
+        <div class="test-section">
+            <h3>1. اختبار الاتصال</h3>
+            <button class="btn" onclick="testConnection()">اختبار الاتصال</button>
+            <div id="connection-result" class="result"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>2. جلب جميع الأطباء</h3>
+            <button class="btn" onclick="fetchAllDoctors()">جلب الأطباء</button>
+            <div id="doctors-result" class="result"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>3. إضافة طبيب تجريبي</h3>
+            <button class="btn" onclick="addTestDoctor()">إضافة طبيب تجريبي</button>
+            <div id="add-result" class="result"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>4. اختبار مباشر لـ API</h3>
+            <button class="btn" onclick="testDirectAPI()">اختبار مباشر</button>
+            <div id="api-result" class="result"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>5. معلومات النظام</h3>
+            <button class="btn" onclick="showSystemInfo()">عرض معلومات النظام</button>
+            <div id="system-result" class="result"></div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="supabase-simple.js"></script>
+
+    <script>
+        let testDB = null;
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', async function() {
+            console.log('🔄 Initializing test page...');
+            
+            try {
+                testDB = new MediChatDatabase();
+                console.log('✅ Database instance created');
+            } catch (error) {
+                console.error('❌ Failed to create database instance:', error);
+            }
+        });
+
+        async function testConnection() {
+            const resultDiv = document.getElementById('connection-result');
+            resultDiv.textContent = '🔄 اختبار الاتصال...';
+            resultDiv.className = 'result info';
+
+            try {
+                const connected = await window.enhancedMediChatDB.connect();
+
+                if (connected) {
+                    const status = window.enhancedMediChatDB.getStatus();
+                    resultDiv.textContent = `✅ تم الاتصال بقاعدة البيانات بنجاح!\n\nالحالة: ${JSON.stringify(status, null, 2)}`;
+                    resultDiv.className = 'result success';
+                } else {
+                    const status = window.enhancedMediChatDB.getStatus();
+                    resultDiv.textContent = `❌ فشل الاتصال بقاعدة البيانات\n\nالحالة: ${JSON.stringify(status, null, 2)}`;
+                    resultDiv.className = 'result error';
+                }
+            } catch (error) {
+                resultDiv.textContent = `❌ خطأ في الاتصال: ${error.message}`;
+                resultDiv.className = 'result error';
+            }
+        }
+
+        async function fetchAllDoctors() {
+            const resultDiv = document.getElementById('doctors-result');
+            resultDiv.textContent = '🔄 جلب الأطباء...';
+            resultDiv.className = 'result info';
+
+            try {
+                const doctors = await window.enhancedMediChatDB.getAllDoctors();
+
+                if (doctors && doctors.length > 0) {
+                    resultDiv.textContent = `✅ تم جلب ${doctors.length} طبيب:\n\n${JSON.stringify(doctors.map(d => ({id: d.id, name: d.name, specialty: d.specialty})), null, 2)}`;
+                    resultDiv.className = 'result success';
+                } else {
+                    resultDiv.textContent = '⚠️ لم يتم العثور على أطباء';
+                    resultDiv.className = 'result info';
+                }
+            } catch (error) {
+                resultDiv.textContent = `❌ خطأ في جلب الأطباء: ${error.message}`;
+                resultDiv.className = 'result error';
+            }
+        }
+
+        async function addTestDoctor() {
+            const resultDiv = document.getElementById('add-result');
+            resultDiv.textContent = '🔄 إضافة طبيب تجريبي...';
+            resultDiv.className = 'result info';
+
+            try {
+                const testDoctor = {
+                    name: 'د. اختبار ' + Date.now(),
+                    specialty: 'طبيب اختبار',
+                    image: 'https://via.placeholder.com/200',
+                    active: true,
+                    whatsapp: '212600000999',
+                    price: 100,
+                    experience: 5,
+                    bio: 'طبيب تجريبي للاختبار',
+                    education: 'دكتوراه في الطب',
+                    languages: 'العربية',
+                    payment_link: 'https://www.paypal.com/ncp/payment/MMDRLRBAM8P5C',
+                    show_on_homepage: false
+                };
+
+                const result = await window.enhancedMediChatDB.addDoctor(testDoctor);
+
+                if (result) {
+                    resultDiv.textContent = `✅ تم إضافة الطبيب التجريبي بنجاح:\n\n${JSON.stringify(result, null, 2)}`;
+                    resultDiv.className = 'result success';
+                } else {
+                    resultDiv.textContent = '❌ فشل في إضافة الطبيب التجريبي';
+                    resultDiv.className = 'result error';
+                }
+            } catch (error) {
+                resultDiv.textContent = `❌ خطأ في إضافة الطبيب: ${error.message}`;
+                resultDiv.className = 'result error';
+            }
+        }
+
+        async function testDirectAPI() {
+            const resultDiv = document.getElementById('api-result');
+            resultDiv.textContent = '🔄 اختبار API مباشر...';
+            resultDiv.className = 'result info';
+            
+            try {
+                const url = 'https://ekhufcrxwipalsuijhoj.supabase.co/rest/v1/doctors?select=id,name&limit=3';
+                const headers = {
+                    'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVraHVmY3J4d2lwYWxzdWlqaG9qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTMwOTA1NTAsImV4cCI6MjA2ODY2NjU1MH0.YSzimjCVoMzzUbNapGMap_aZ3UrSVNI_jwyBzlejcx0',
+                    'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVraHVmY3J4d2lwYWxzdWlqaG9qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTMwOTA1NTAsImV4cCI6MjA2ODY2NjU1MH0.YSzimjCVoMzzUbNapGMap_aZ3UrSVNI_jwyBzlejcx0',
+                    'Content-Type': 'application/json'
+                };
+                
+                const response = await fetch(url, { headers });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    resultDiv.textContent = `✅ API يعمل بشكل صحيح:\n\nStatus: ${response.status}\nData: ${JSON.stringify(data, null, 2)}`;
+                    resultDiv.className = 'result success';
+                } else {
+                    const errorText = await response.text();
+                    resultDiv.textContent = `❌ خطأ في API:\n\nStatus: ${response.status}\nError: ${errorText}`;
+                    resultDiv.className = 'result error';
+                }
+            } catch (error) {
+                resultDiv.textContent = `❌ خطأ في الاتصال: ${error.message}`;
+                resultDiv.className = 'result error';
+            }
+        }
+
+        function showSystemInfo() {
+            const resultDiv = document.getElementById('system-result');
+            
+            const info = {
+                'URL قاعدة البيانات': SUPABASE_CONFIG.url,
+                'مفتاح API': SUPABASE_CONFIG.anonKey.substring(0, 20) + '...',
+                'حالة قاعدة البيانات': testDB ? (testDB.isConnected ? 'متصل' : 'غير متصل') : 'غير مُهيأ',
+                'localStorage': localStorage.getItem('medichat_data') ? 'يحتوي على بيانات' : 'فارغ',
+                'medConsultApp': window.medConsultApp ? `${window.medConsultApp.doctors?.length || 0} طبيب` : 'غير مُهيأ',
+                'medichatDatabase': window.medichatDatabase ? 'متاح' : 'غير متاح'
+            };
+            
+            resultDiv.textContent = JSON.stringify(info, null, 2);
+            resultDiv.className = 'result info';
+        }
+    </script>
+</body>
+</html>

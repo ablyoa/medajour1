@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأسئلة الشائعة - Medrapide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="main-header">
+        <!-- Navbar content will be generated here by JavaScript -->
+    </header>
+
+    <main>
+        <div class="container">
+            <a href="index.html" class="back-link">← العودة إلى الرئيسية</a>
+            
+            <div class="faq-page">
+                <h1>الأسئلة الشائعة</h1>
+                <p class="faq-intro">إجابات على الأسئلة الأكثر شيوعاً حول خدمات Medrapide</p>
+
+                <div class="faq-categories">
+                    <button class="faq-category active" onclick="showCategory('general')">عام</button>
+                    <button class="faq-category" onclick="showCategory('medical')">طبي</button>
+                    <button class="faq-category" onclick="showCategory('payment')">الدفع</button>
+                    <button class="faq-category" onclick="showCategory('technical')">تقني</button>
+                </div>
+
+                <!-- General Questions -->
+                <div id="general" class="faq-category-content active">
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <h3>ما هو Medrapide؟</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Medrapide هي منصة إلكترونية تربط المرضى بالأطباء المعتمدين لتقديم الاستشارات الطبية عن بُعد. نوفر طريقة سهلة وآمنة للحصول على المشورة الطبية من خلال الدردشة أو المكالمات الصوتية.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <h3>كيف يمكنني الحصول على استشارة طبية؟</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>ببساطة اختر الطبيب المناسب من الصفحة الرئيسية وانقر على "استشارة فورية" للتواصل معه مباشرة عبر الواتساب.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <h3>هل الخدمة متاحة 24/7؟</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>نعم، المنصة متاحة على مدار الساعة. ومع ذلك، توفر الأطباء قد يختلف حسب التخصص والوقت. نسعى لضمان وجود أطباء متاحين في معظم الأوقات.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <h3>في أي المناطق تتوفر الخدمة؟</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>حالياً، نقدم خدماتنا في جميع أنحاء المغرب. نخطط لتوسيع خدماتنا إلى دول أخرى في المنطقة قريباً.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Medical Questions -->
+                <div id="medical" class="faq-category-content">
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <h3>ما نوع الاستشارات الطبية المتاحة؟</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>نوفر استشارات في جميع التخصصات الطبية الرئيسية بما في ذلك الطب العام، أمراض القلب، طب الأطفال، الأمراض الجلدية، النساء والتوليد، وغيرها.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <h3>هل يمكن للأطباء وصف الأدوية؟</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>يمكن للأطباء تقديم توصيات حول الأدوية، لكن الوصفات الطبية الرسمية تتطلب فحصاً مباشراً. في حالات معينة، قد يوصي الطبيب بزيارة عيادة للحصول على وصفة طبية.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <h3>هل تصلح الاستشارة الإلكترونية للحالات الطارئة؟</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>لا، الاستشارات الإلكترونية لا تصلح للحالات الطارئة. في حالة الطوارئ، يجب الاتصال بخدمات الطوارئ المحلية أو التوجه إلى أقرب مستشفى فوراً.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <h3>كم تستغرق الاستشارة عادة؟</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>مدة الاستشارة الطبية تتراوح بين <strong>5 إلى 10 دقائق</strong> حسب تعقيد الحالة. هذا الوقت كافٍ للطبيب لفهم حالتك وتقديم المشورة الطبية المناسبة.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Questions -->
+                <div id="payment" class="faq-category-content">
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <h3>ما هي تكلفة الاستشارة؟</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>تكلفة الاستشارة الطبية موحدة وهي <strong>50 درهم مغربي</strong> لجميع التخصصات. يجب الدفع قبل بدء الدردشة مع الطبيب.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <h3>ما هي طرق الدفع المتاحة؟</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>وسائل الدفع المتاحة حالياً هي <strong>البطاقات البنكية</strong> و <strong>PayPal</strong> فقط. جميع المعاملات آمنة ومشفرة بأعلى معايير الأمان.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <h3>متى يجب الدفع؟</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p><strong>يجب الدفع قبل بدء الدردشة مع الطبيب.</strong> لن تتمكن من التواصل مع الطبيب إلا بعد إتمام عملية الدفع بنجاح.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <h3>هل يمكن استرداد الرسوم؟</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>يمكن استرداد الرسوم في حالات محددة مثل عدم توفر الطبيب أو مشاكل تقنية من جانبنا. لا يمكن الاسترداد بعد بدء الاستشارة.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technical Questions -->
+                <div id="technical" class="faq-category-content">
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <h3>ما هي المتطلبات التقنية؟</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>تحتاج إلى جهاز متصل بالإنترنت (هاتف ذكي، جهاز لوحي، أو كمبيوتر) ومتصفح حديث. للمكالمات الصوتية، ستحتاج إلى ميكروفون وسماعات.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <h3>هل البيانات آمنة؟</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>نعم، نستخدم أحدث تقنيات التشفير لحماية بياناتك. جميع المحادثات والمعلومات الطبية محمية ومشفرة وفقاً لأعلى معايير الأمان.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <h3>ماذا أفعل إذا واجهت مشكلة تقنية؟</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>يمكنك التواصل مع فريق الدعم التقني على مدار الساعة عبر الدردشة المباشرة أو البريد الإلكتروني. سنساعدك في حل أي مشكلة تقنية بسرعة.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-contact">
+                    <h2>لم تجد إجابة لسؤالك؟</h2>
+                    <p>تواصل معنا وسنكون سعداء لمساعدتك</p>
+                    <div class="contact-buttons">
+                        <a href="#" class="btn contact-btn" id="email-contact-btn">راسلنا</a>
+                        <a href="#" class="btn contact-btn" id="phone-contact-btn">اتصل بنا</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer id="main-footer">
+        <!-- Footer content will be generated here by JavaScript -->
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+    <script src="backend.js"></script>
+    <script src="smart-navigation.js"></script>
+    <script>
+        function showCategory(categoryId) {
+            // Hide all categories
+            const categories = document.querySelectorAll('.faq-category-content');
+            categories.forEach(cat => cat.classList.remove('active'));
+            
+            // Remove active class from buttons
+            const buttons = document.querySelectorAll('.faq-category');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected category
+            document.getElementById(categoryId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function toggleFAQ(element) {
+            const faqItem = element.parentElement;
+            const answer = faqItem.querySelector('.faq-answer');
+            const toggle = element.querySelector('.faq-toggle');
+
+            if (faqItem.classList.contains('active')) {
+                faqItem.classList.remove('active');
+                toggle.textContent = '+';
+            } else {
+                // Close other open items
+                document.querySelectorAll('.faq-item.active').forEach(item => {
+                    item.classList.remove('active');
+                    item.querySelector('.faq-toggle').textContent = '+';
+                });
+
+                faqItem.classList.add('active');
+                toggle.textContent = '-';
+            }
+        }
+
+        // Update contact buttons with saved links
+        function updateContactButtons() {
+            const savedLinks = JSON.parse(localStorage.getItem('medichat_links') || '{}');
+
+            const emailBtn = document.getElementById('email-contact-btn');
+            const phoneBtn = document.getElementById('phone-contact-btn');
+
+            if (emailBtn) {
+                const email = savedLinks.contactEmail || 'contact@medichat.ma';
+                emailBtn.href = `mailto:${email}`;
+            }
+
+            if (phoneBtn) {
+                const phone = savedLinks.contactPhone || '+212 5 24 00 00 00';
+                phoneBtn.href = `tel:${phone.replace(/\s/g, '')}`;
+            }
+        }
+
+        // Listen for storage changes
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'medichat_links') {
+                updateContactButtons();
+            }
+        });
+
+        // Update contact buttons on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateContactButtons();
+        });
+    </script>
+</body>
+</html>

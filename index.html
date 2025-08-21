@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Medrapide - استشارات طبية</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="main-header">
+        <!-- Navbar content will be generated here by JavaScript -->
+        <div class="admin-links">
+            <a href="doctor-login.html" class="admin-link">دخول الأطباء</a>
+            <a href="secretary-login.html" class="admin-link">دخول السكرتاريا</a>
+            <a href="admin-login.html" class="admin-link">دخول الإدارة</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1 class="hero-title">استشارات طبية موثوقة، بين يديك.</h1>
+                <p class="hero-subtitle">تواصل مع أفضل الأطباء في المغرب بكل سهولة وأمان.</p>
+                <a href="#doctors-section" class="btn hero-btn">ابحث عن طبيبك الآن</a>
+            </div>
+        </section>
+
+        <section class="how-it-works">
+            <div class="container">
+                <h2>كيف يعمل الموقع؟</h2>
+                <div class="steps-container">
+                    <div class="step">
+                        <div class="step-icon">1</div>
+                        <h3>ابحث عن الطبيب</h3>
+                        <p>تصفح قائمة الأطباء واختر التخصص المناسب لك.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon">2</div>
+                        <h3>ادخل لملف الطبيب ثم ادفع</h3>
+                        <p>ادخل إلى ملف الطبيب، اضغط على زر الدفع وأكمل عملية الدفع بأمان.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon">3</div>
+                        <h3>تواصل عبر واتساب</h3>
+                        <p>تواصل مع الطبيب عبر واتساب لمكالمة فيديو واحصل على استشارتك الطبية.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="doctors-section" class="container">
+            <h2>اختر من بين أفضل الأطباء</h2>
+            <div id="doctor-cards-container">
+                <!-- Doctor cards will be injected here by JavaScript -->
+            </div>
+            <div class="section-button-container">
+                <a href="all-doctors.html" class="btn section-btn">جميع الأطباء</a>
+            </div>
+        </section>
+
+        <section id="specialties-section" class="container">
+            <h2>التخصصات الطبية المتاحة</h2>
+            <div id="specialties-container">
+                <!-- Specialty cards will be injected here by JavaScript -->
+            </div>
+            <div class="section-button-container">
+                <a href="all-specialties.html" class="btn section-btn">جميع التخصصات</a>
+            </div>
+        </section>
+
+        <!-- Support Services Section -->
+        <section class="support-services-section">
+            <div class="container">
+                <h2>خدمات الدعم</h2>
+                <p class="support-subtitle">نحن هنا لمساعدتك في جميع احتياجاتك الطبية والإدارية</p>
+                <div class="support-buttons-container">
+                    <a href="secretary.html" class="support-btn secretary-btn">
+                        <div class="support-icon">📋</div>
+                        <h3>السكرتاريا</h3>
+                        <p>للمؤسسات والشركات التي تحتاج خدمات طبية</p>
+                    </a>
+                    <a href="support.html" class="support-btn support-btn">
+                        <div class="support-icon">🎧</div>
+                        <h3>الدعم الفني</h3>
+                        <p>للمساعدة في استخدام الموقع وحل المشاكل التقنية</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="main-footer">
+        <!-- Footer content will be generated here by JavaScript -->
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="simple-database.js"></script>
+    <script src="script.js"></script>
+    <script src="backend.js"></script>
+    <script src="app-updates.js"></script>
+    <script src="smart-navigation.js"></script>
+</body>
+</html>

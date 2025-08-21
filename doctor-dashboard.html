@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الطبيب - Medrapide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="main-header">
+        <!-- Navbar is loaded by script.js -->
+    </header>
+
+    <main>
+        <div class="container">
+            <a href="index.html" class="back-link">&larr; العودة إلى الرئيسية</a>
+            <h1>لوحة تحكم الأطباء</h1>
+            <p class="page-description">اختر ملف الطبيب الذي تريد تعديله</p>
+
+            <!-- Search and Filter Section -->
+            <div class="doctors-filter-section">
+                <div class="filter-container">
+                    <div class="filter-group">
+                        <input type="text" id="doctors-search" placeholder="ابحث عن طبيب..." onkeyup="filterDoctorsList()">
+                    </div>
+                    <div class="filter-group">
+                        <select id="specialty-filter" onchange="filterDoctorsList()">
+                            <option value="all">جميع التخصصات</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <select id="status-filter" onchange="filterDoctorsList()">
+                            <option value="all">جميع الحالات</option>
+                            <option value="active">النشطين فقط</option>
+                            <option value="inactive">غير النشطين</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doctors List Section -->
+            <div class="doctors-list-section">
+                <h2 id="doctors-count-title">جاري التحميل...</h2>
+                <div id="doctors-selection-grid" class="doctors-selection-grid">
+                    <!-- Doctor selection cards will be injected here -->
+                </div>
+            </div>
+
+            <!-- Instructions Section -->
+            <div class="instructions-section">
+                <div class="instruction-card">
+                    <h3>كيفية استخدام لوحة التحكم</h3>
+                    <ul>
+                        <li>اختر الطبيب الذي تريد تعديل ملفه من القائمة أدناه</li>
+                        <li>انقر على بطاقة الطبيب للانتقال إلى صفحة التعديل</li>
+                        <li>يمكنك البحث عن طبيب معين أو تصفية حسب التخصص</li>
+                        <li>الأطباء النشطين يظهرون في الصفحة الرئيسية للموقع</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer id="main-footer">
+        <!-- Footer is loaded by script.js -->
+    </footer>
+
+    <script>
+        // Check authentication before loading page
+        function checkDoctorAuth() {
+            const isLoggedIn = sessionStorage.getItem('doctorLoggedIn');
+            const loginTime = sessionStorage.getItem('loginTime');
+            const currentTime = Date.now();
+            const sessionDuration = 24 * 60 * 60 * 1000; // 24 hours
+
+            if (!isLoggedIn || !loginTime || (currentTime - loginTime > sessionDuration)) {
+                // Clear expired session
+                sessionStorage.removeItem('doctorLoggedIn');
+                sessionStorage.removeItem('loginTime');
+
+                // Redirect to login
+                window.location.href = 'doctor-login.html';
+                return false;
+            }
+            return true;
+        }
+
+        // Check auth immediately
+        if (!checkDoctorAuth()) {
+            document.body.style.display = 'none';
+        }
+
+        // Add logout functionality
+        function logoutDoctor() {
+            if (confirm('هل أنت متأكد من تسجيل الخروج؟')) {
+                sessionStorage.removeItem('doctorLoggedIn');
+                sessionStorage.removeItem('loginTime');
+                window.location.href = 'doctor-login.html';
+            }
+        }
+
+        // Add logout button to page
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.querySelector('.container');
+            if (container) {
+                const logoutBtn = document.createElement('button');
+                logoutBtn.className = 'btn logout-btn';
+                logoutBtn.innerHTML = '🚪 تسجيل الخروج';
+                logoutBtn.onclick = logoutDoctor;
+                logoutBtn.style.cssText = 'position: absolute; top: 20px; left: 20px; background: var(--danger-color); font-size: 0.9rem; padding: 10px 15px; z-index: 1000;';
+                container.style.position = 'relative';
+                container.appendChild(logoutBtn);
+            }
+        });
+    </script>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+    <script src="doctor-profile.js"></script>
+    <script src="app-updates.js"></script>
+    <script src="smart-navigation.js"></script>
+</body>
+</html>

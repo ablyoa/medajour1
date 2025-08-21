@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تعديل ملف الطبيب - Medrapide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="main-header">
+        <!-- Navbar content will be generated here by JavaScript -->
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="page-header">
+                <div class="breadcrumb">
+                    <a href="index.html" class="breadcrumb-link">الرئيسية</a>
+                    <span class="breadcrumb-separator">←</span>
+                    <a href="doctor-dashboard.html" class="breadcrumb-link">لوحة تحكم الأطباء</a>
+                    <span class="breadcrumb-separator">←</span>
+                    <span class="breadcrumb-current" id="doctor-name-breadcrumb">تعديل الطبيب</span>
+                </div>
+                <h1 id="page-title">تعديل ملف الطبيب</h1>
+            </div>
+            
+            <!-- Doctor Profile Preview -->
+            <div class="profile-preview-section">
+                <h2>معاينة الملف الشخصي</h2>
+                <div class="doctor-card preview-card">
+                    <img id="preview-image" src="" alt="صورة الطبيب" class="doctor-image">
+                    <div class="card-content">
+                        <h3 id="preview-name">اسم الطبيب</h3>
+                        <p class="specialty" id="preview-specialty">التخصص</p>
+                        <p class="experience" id="preview-experience">سنوات الخبرة</p>
+                        <p class="price" id="preview-price">السعر</p>
+                        <div class="status-indicator">
+                            <span id="preview-status" class="status">الحالة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <form id="doctor-form" class="dashboard-form">
+                <h2>تعديل الملف الشخصي</h2>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="doctor-name">الاسم الكامل</label>
+                        <input type="text" id="doctor-name" name="doctor-name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="specialty">التخصص</label>
+                        <select id="specialty" name="specialty" required>
+                            <option value="طبيبة عامة">طبيبة عامة</option>
+                            <option value="طبيب عام">طبيب عام</option>
+                            <option value="طبيبة صيدلية">طبيبة صيدلية</option>
+                            <option value="طبيب صيدلة">طبيب صيدلة</option>
+                            <option value="طبيب أسنان">طبيب أسنان</option>
+                            <option value="طبيبة أسنان">طبيبة أسنان</option>
+                            <option value="أخصائي أمراض القلب">أخصائي أمراض القلب</option>
+                            <option value="أخصائية أمراض القلب">أخصائية أمراض القلب</option>
+                            <option value="طبيبة أطفال">طبيبة أطفال</option>
+                            <option value="طبيب أطفال">طبيب أطفال</option>
+                            <option value="أخصائي أمراض جلدية">أخصائي أمراض جلدية</option>
+                            <option value="أخصائية أمراض جلدية">أخصائية أمراض جلدية</option>
+                            <option value="طبيبة نساء وتوليد">طبيبة نساء وتوليد</option>
+                            <option value="طبيب عظام">طبيب عظام</option>
+                            <option value="طبيبة عظام">طبيبة عظام</option>
+                            <option value="طبيب عيون">طبيب عيون</option>
+                            <option value="طبيبة عيون">طبيبة عيون</option>
+                            <option value="طبيب أنف وأذن وحنجرة">طبيب أنف وأذن وحنجرة</option>
+                            <option value="طبيبة أنف وأذن وحنجرة">طبيبة أنف وأذن وحنجرة</option>
+                            <option value="طبيب نفسي">طبيب نفسي</option>
+                            <option value="طبيبة نفسية">طبيبة نفسية</option>
+                            <option value="طبيب باطنة">طبيب باطنة</option>
+                            <option value="طبيبة باطنة">طبيبة باطنة</option>
+                            <option value="أخصائي تغذية">أخصائي تغذية</option>
+                            <option value="أخصائية تغذية">أخصائية تغذية</option>
+                            <option value="طبيب طوارئ">طبيب طوارئ</option>
+                            <option value="طبيبة طوارئ">طبيبة طوارئ</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="price">سعر الاستشارة (بالدرهم)</label>
+                        <input type="number" id="price" name="price" min="50" max="1000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="experience">سنوات الخبرة</label>
+                        <input type="number" id="experience" name="experience" min="1" max="50" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="whatsapp">رقم الواتساب (مع رمز الدولة)</label>
+                    <input type="tel" id="whatsapp" name="whatsapp" required>
+                </div>
+
+                <div class="form-group image-upload-group">
+                    <label for="image">الصورة الشخصية</label>
+                    <div class="image-upload-container">
+                        <input type="hidden" id="image" name="image" required>
+                        <div class="upload-area" onclick="openImageUpload()">
+                            <div class="upload-content">
+                                <div class="upload-icon">📷</div>
+                                <div class="upload-text">انقر لاختيار صورة من جهازك</div>
+                                <div class="upload-hint">PNG, JPG, JPEG (أقل من 5 ميجابايت)</div>
+                            </div>
+                        </div>
+                        <input type="file" id="image-file" accept="image/png,image/jpeg,image/jpg" style="display: none;">
+                        <div id="image-preview" class="image-preview" style="display: none;">
+                            <img id="preview-uploaded-image" src="" alt="معاينة الصورة">
+                            <button type="button" class="btn change-image-btn" onclick="openImageUpload()">تغيير الصورة</button>
+                        </div>
+                    </div>
+                    <small>اختر صورة واضحة وعالية الجودة لملفك الشخصي</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="bio">نبذة تعريفية</label>
+                    <textarea id="bio" name="bio" rows="5" placeholder="اكتب نبذة مختصرة عن خبرتك وتخصصك..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="education">المؤهلات العلمية</label>
+                    <textarea id="education" name="education" rows="3" placeholder="اكتب مؤهلاتك العلمية والشهادات..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="languages">اللغات المتحدث بها</label>
+                    <input type="text" id="languages" name="languages" placeholder="العربية، الإنجليزية، الفرنسية...">
+                </div>
+
+                <div class="form-group switch-group">
+                    <label for="status-switch">حالة التوفر</label>
+                    <div class="switch-container">
+                        <label class="switch">
+                            <input type="checkbox" id="status-switch">
+                            <span class="slider round"></span>
+                        </label>
+                        <span id="status-label">متاح للاستشارة</span>
+                    </div>
+                    <small>عند إلغاء التنشيط، ستختفي بطاقتك من الصفحة الرئيسية</small>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn submit-btn">حفظ التغييرات</button>
+                    <button type="button" class="btn secondary-btn" onclick="resetForm()">إعادة تعيين</button>
+                    <a href="doctor-dashboard.html" class="btn cancel-btn">إلغاء</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer id="main-footer">
+        <!-- Footer content will be generated here by JavaScript -->
+    </footer>
+
+    <script>
+        // Check authentication before loading page
+        function checkAuth() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const isAdminMode = urlParams.get('admin') === 'true';
+
+            if (isAdminMode) {
+                // Check admin auth
+                const isAdminLoggedIn = sessionStorage.getItem('adminLoggedIn');
+                const adminLoginTime = sessionStorage.getItem('adminLoginTime');
+                const currentTime = Date.now();
+                const sessionDuration = 24 * 60 * 60 * 1000; // 24 hours
+
+                if (!isAdminLoggedIn || !adminLoginTime || (currentTime - adminLoginTime > sessionDuration)) {
+                    sessionStorage.removeItem('adminLoggedIn');
+                    sessionStorage.removeItem('adminLoginTime');
+                    window.location.href = 'admin-login.html';
+                    return false;
+                }
+            } else {
+                // Check doctor auth
+                const isDoctorLoggedIn = sessionStorage.getItem('doctorLoggedIn');
+                const doctorLoginTime = sessionStorage.getItem('loginTime');
+                const currentTime = Date.now();
+                const sessionDuration = 24 * 60 * 60 * 1000; // 24 hours
+
+                if (!isDoctorLoggedIn || !doctorLoginTime || (currentTime - doctorLoginTime > sessionDuration)) {
+                    sessionStorage.removeItem('doctorLoggedIn');
+                    sessionStorage.removeItem('loginTime');
+                    window.location.href = 'doctor-login.html';
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        // Check auth immediately
+        if (!checkAuth()) {
+            document.body.style.display = 'none';
+        }
+    </script>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+    <script src="edit-doctor.js"></script>
+    <script src="smart-navigation.js"></script>
+</body>
+</html>

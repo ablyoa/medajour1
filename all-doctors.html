@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جميع الأطباء - Medrapide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="main-header">
+        <!-- Navbar content will be generated here by JavaScript -->
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="page-header">
+                <a href="index.html" class="back-link">← العودة إلى الرئيسية</a>
+                <h1>جميع الأطباء المتاحين</h1>
+                <p class="page-description">تصفح جميع الأطباء المتخصصين المتاحين على منصة Medrapide</p>
+            </div>
+
+            <!-- Filters Section -->
+            <div class="filters-section">
+                <div class="filters-container">
+                    <div class="filter-group">
+                        <label for="specialty-filter">التخصص:</label>
+                        <select id="specialty-filter" onchange="filterAllDoctors()">
+                            <option value="all">جميع التخصصات</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="status-filter">الحالة:</label>
+                        <select id="status-filter" onchange="filterAllDoctors()">
+                            <option value="active">النشطين فقط</option>
+                            <option value="all">جميع الأطباء</option>
+                            <option value="inactive">غير النشطين</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="search-doctors">البحث:</label>
+                        <input type="text" id="search-doctors" placeholder="ابحث عن طبيب..." onkeyup="filterAllDoctors()">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="sort-doctors">الترتيب:</label>
+                        <select id="sort-doctors" onchange="filterAllDoctors()">
+                            <option value="name">الاسم</option>
+                            <option value="specialty">التخصص</option>
+                            <option value="experience">سنوات الخبرة</option>
+                            <option value="price">السعر</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section">
+                <div class="results-header">
+                    <h2 id="results-count">جاري التحميل...</h2>
+                    <div class="view-toggle">
+                        <button class="view-btn active" data-view="grid" onclick="toggleView('grid')">
+                            <span>⊞</span> شبكة
+                        </button>
+                        <button class="view-btn" data-view="list" onclick="toggleView('list')">
+                            <span>☰</span> قائمة
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="all-doctors-container" class="doctors-grid">
+                    <!-- Doctor cards will be injected here by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer id="main-footer">
+        <!-- Footer content will be generated here by JavaScript -->
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="supabase-config.js"></script>
+    <script src="database-integration.js"></script>
+    <script src="script.js"></script>
+    <script src="all-doctors.js"></script>
+    <script src="smart-navigation.js"></script>
+</body>
+</html>

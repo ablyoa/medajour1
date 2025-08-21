@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تشخيص قاعدة البيانات - MediChat</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+            direction: rtl;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 25px 0;
+            padding: 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+        .test-section h3 {
+            margin-top: 0;
+            color: #333;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        .btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 8px;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        .btn.success {
+            background: #28a745;
+        }
+        .btn.danger {
+            background: #dc3545;
+        }
+        .result {
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border-color: #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border-color: #f5c6cb;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-color: #bee5eb;
+        }
+        .warning {
+            background: #fff3cd;
+            color: #856404;
+            border-color: #ffeaa7;
+        }
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-left: 8px;
+        }
+        .status-online {
+            background: #28a745;
+        }
+        .status-offline {
+            background: #dc3545;
+        }
+        .status-unknown {
+            background: #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 تشخيص قاعدة البيانات - MediChat</h1>
+        <p>هذه الصفحة تساعد في تشخيص مشاكل الاتصال مع قاعدة البيانات</p>
+        
+        <div class="test-section">
+            <h3>1. حالة النظام <span id="system-status" class="status-indicator status-unknown"></span></h3>
+            <button class="btn" onclick="checkSystemStatus()">فحص حالة النظام</button>
+            <div id="system-result" class="result info">انقر "فحص حالة النظام" للبدء...</div>
+        </div>
+        
+        <div class="test-section">
+            <h3>2. اختبار الاتصال المباشر <span id="connection-status" class="status-indicator status-unknown"></span></h3>
+            <button class="btn" onclick="testDirectConnection()">اختبار الاتصال</button>
+            <div id="connection-result" class="result"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>3. اختبار جلب البيانات</h3>
+            <button class="btn" onclick="testFetchData()">جلب الأطباء</button>
+            <div id="fetch-result" class="result"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>4. اختبار إضافة بيانات</h3>
+            <button class="btn" onclick="testAddData()">إضافة طبيب تجريبي</button>
+            <div id="add-result" class="result"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>5. اختبار شامل</h3>
+            <button class="btn success" onclick="runFullTest()">تشغيل اختبار شامل</button>
+            <div id="full-test-result" class="result"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>6. معلومات تقنية</h3>
+            <button class="btn" onclick="showTechnicalInfo()">عرض المعلومات التقنية</button>
+            <div id="tech-result" class="result"></div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="supabase-direct.js"></script>
+
+    <script>
+        // Test functions
+        async function checkSystemStatus() {
+            const resultDiv = document.getElementById('system-result');
+            const statusIndicator = document.getElementById('system-status');
+            
+            resultDiv.textContent = '🔄 فحص حالة النظام...';
+            resultDiv.className = 'result info';
+            
+            try {
+                const status = {
+                    'متصفح': navigator.userAgent,
+                    'URL الحالي': window.location.href,
+                    'دعم fetch': typeof fetch !== 'undefined' ? '✅ متوفر' : '❌ غير متوفر',
+                    'localStorage': typeof localStorage !== 'undefined' ? '✅ متوفر' : '❌ غير متوفر',
+                    'databaseManager': typeof window.databaseManager !== 'undefined' ? '✅ محمل' : '❌ غير محمل',
+                    'directSupabase': typeof window.directSupabase !== 'undefined' ? '✅ محمل' : '❌ غير محمل'
+                };
+                
+                let statusText = 'حالة النظام:\n\n';
+                let allGood = true;
+                
+                for (const [key, value] of Object.entries(status)) {
+                    statusText += `${key}: ${value}\n`;
+                    if (value.includes('❌')) {
+                        allGood = false;
+                    }
+                }
+                
+                resultDiv.textContent = statusText;
+                resultDiv.className = allGood ? 'result success' : 'result warning';
+                statusIndicator.className = `status-indicator ${allGood ? 'status-online' : 'status-offline'}`;
+                
+            } catch (error) {
+                resultDiv.textContent = `❌ خطأ في فحص النظام: ${error.message}`;
+                resultDiv.className = 'result error';
+                statusIndicator.className = 'status-indicator status-offline';
+            }
+        }
+
+        async function testDirectConnection() {
+            const resultDiv = document.getElementById('connection-result');
+            const statusIndicator = document.getElementById('connection-status');
+            
+            resultDiv.textContent = '🔄 اختبار الاتصال المباشر...';
+            resultDiv.className = 'result info';
+            
+            try {
+                console.log('🔄 Starting direct connection test...');
+                
+                const url = 'https://ekhufcrxwipalsuijhoj.supabase.co/rest/v1/doctors?select=id&limit=1';
+                const headers = {
+                    'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVraHVmY3J4d2lwYWxzdWlqaG9qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTMwOTA1NTAsImV4cCI6MjA2ODY2NjU1MH0.YSzimjCVoMzzUbNapGMap_aZ3UrSVNI_jwyBzlejcx0',
+                    'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVraHVmY3J4d2lwYWxzdWlqaG9qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTMwOTA1NTAsImV4cCI6MjA2ODY2NjU1MH0.YSzimjCVoMzzUbNapGMap_aZ3UrSVNI_jwyBzlejcx0',
+                    'Content-Type': 'application/json'
+                };
+                
+                console.log('📤 Making request to:', url);
+                
+                const response = await fetch(url, { 
+                    method: 'GET',
+                    headers: headers 
+                });
+                
+                console.log('📥 Response received:', response.status, response.statusText);
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log('✅ Data received:', data);
+                    
+                    resultDiv.textContent = `✅ الاتصال ناجح!\n\nحالة الاستجابة: ${response.status}\nالبيانات: ${JSON.stringify(data, null, 2)}`;
+                    resultDiv.className = 'result success';
+                    statusIndicator.className = 'status-indicator status-online';
+                } else {
+                    const errorText = await response.text();
+                    console.error('❌ Response error:', response.status, errorText);
+                    
+                    resultDiv.textContent = `❌ فشل الاتصال!\n\nحالة الاستجابة: ${response.status}\nالخطأ: ${errorText}`;
+                    resultDiv.className = 'result error';
+                    statusIndicator.className = 'status-indicator status-offline';
+                }
+                
+            } catch (error) {
+                console.error('❌ Connection test failed:', error);
+                
+                resultDiv.textContent = `❌ خطأ في الاتصال: ${error.message}\n\nتفاصيل: ${error.stack}`;
+                resultDiv.className = 'result error';
+                statusIndicator.className = 'status-indicator status-offline';
+            }
+        }
+
+        async function testFetchData() {
+            const resultDiv = document.getElementById('fetch-result');
+            resultDiv.textContent = '🔄 جلب البيانات...';
+            resultDiv.className = 'result info';
+            
+            try {
+                if (!window.databaseManager) {
+                    throw new Error('Database Manager غير متوفر');
+                }
+                
+                const status = await window.databaseManager.initialize();
+                console.log('Database initialization status:', status);
+                
+                const doctors = await window.directSupabase.getAllDoctors();
+                
+                if (doctors && doctors.length > 0) {
+                    resultDiv.textContent = `✅ تم جلب ${doctors.length} طبيب بنجاح!\n\nأول 3 أطباء:\n${JSON.stringify(doctors.slice(0, 3).map(d => ({id: d.id, name: d.name, specialty: d.specialty})), null, 2)}`;
+                    resultDiv.className = 'result success';
+                } else {
+                    resultDiv.textContent = '⚠️ لم يتم العثور على أطباء في قاعدة البيانات';
+                    resultDiv.className = 'result warning';
+                }
+                
+            } catch (error) {
+                console.error('❌ Fetch test failed:', error);
+                resultDiv.textContent = `❌ فشل في جلب البيانات: ${error.message}`;
+                resultDiv.className = 'result error';
+            }
+        }
+
+        async function testAddData() {
+            const resultDiv = document.getElementById('add-result');
+            resultDiv.textContent = '🔄 إضافة طبيب تجريبي...';
+            resultDiv.className = 'result info';
+            
+            try {
+                const testDoctor = {
+                    name: `د. اختبار ${Date.now()}`,
+                    specialty: 'طبيب اختبار',
+                    image: 'https://via.placeholder.com/200',
+                    active: true,
+                    whatsapp: '212600000999',
+                    price: 100,
+                    experience: 5,
+                    bio: 'طبيب تجريبي للاختبار',
+                    education: 'دكتوراه في الطب',
+                    languages: 'العربية',
+                    payment_link: 'https://www.paypal.com/ncp/payment/MMDRLRBAM8P5C',
+                    show_on_homepage: false
+                };
+                
+                const result = await window.directSupabase.addDoctor(testDoctor);
+                
+                if (result) {
+                    resultDiv.textContent = `✅ تم إضافة الطبيب التجريبي بنجاح!\n\nالنتيجة: ${JSON.stringify(result, null, 2)}`;
+                    resultDiv.className = 'result success';
+                } else {
+                    resultDiv.textContent = '❌ فشل في إضافة الطبيب التجريبي';
+                    resultDiv.className = 'result error';
+                }
+                
+            } catch (error) {
+                console.error('❌ Add test failed:', error);
+                resultDiv.textContent = `❌ فشل في إضافة الطبيب: ${error.message}`;
+                resultDiv.className = 'result error';
+            }
+        }
+
+        async function runFullTest() {
+            const resultDiv = document.getElementById('full-test-result');
+            resultDiv.textContent = '🔄 تشغيل اختبار شامل...\n\n';
+            resultDiv.className = 'result info';
+            
+            const tests = [
+                { name: 'فحص النظام', func: checkSystemStatus },
+                { name: 'اختبار الاتصال', func: testDirectConnection },
+                { name: 'جلب البيانات', func: testFetchData }
+            ];
+            
+            let results = 'نتائج الاختبار الشامل:\n\n';
+            let passedTests = 0;
+            
+            for (const test of tests) {
+                try {
+                    results += `🔄 ${test.name}... `;
+                    await test.func();
+                    results += '✅ نجح\n';
+                    passedTests++;
+                } catch (error) {
+                    results += `❌ فشل: ${error.message}\n`;
+                }
+            }
+            
+            results += `\n📊 النتيجة النهائية: ${passedTests}/${tests.length} اختبارات نجحت`;
+            
+            resultDiv.textContent = results;
+            resultDiv.className = passedTests === tests.length ? 'result success' : 'result warning';
+        }
+
+        function showTechnicalInfo() {
+            const resultDiv = document.getElementById('tech-result');
+            
+            const info = {
+                'URL قاعدة البيانات': 'https://ekhufcrxwipalsuijhoj.supabase.co',
+                'مفتاح API': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...',
+                'حالة directSupabase': window.directSupabase ? window.directSupabase.getStatus() : 'غير متوفر',
+                'حالة databaseManager': window.databaseManager ? window.databaseManager.getStatus() : 'غير متوفر',
+                'localStorage': {
+                    'medichat_data': localStorage.getItem('medichat_data') ? 'موجود' : 'غير موجود',
+                    'medichat_last_sync': localStorage.getItem('medichat_last_sync') || 'غير موجود'
+                },
+                'معلومات المتصفح': {
+                    'User Agent': navigator.userAgent,
+                    'اللغة': navigator.language,
+                    'Platform': navigator.platform
+                }
+            };
+            
+            resultDiv.textContent = JSON.stringify(info, null, 2);
+            resultDiv.className = 'result info';
+        }
+
+        // Auto-run system check on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(checkSystemStatus, 1000);
+        });
+    </script>
+</body>
+</html>
